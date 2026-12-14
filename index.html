@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAIN MART - ຮ້ານສະດວກຊື້ອອນລາຍ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav">
+      <a href="#home" class="logo" id="logo-home">RAIN<span>MART</span></a>
+      <ul class="menu">
+        <li><a href="#home" data-nav="lobby">ໜ້າຫຼັກ</a></li>
+        <li><a href="#bestsellers" data-nav="lobby">ຂາຍດີ &amp; ຍອດນິຍົມ</a></li>
+        <li><a href="#categories" data-nav="lobby">ໝວດໝູ່</a></li>
+        <li><a href="#contact">ຕິດຕໍ່</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="cart">🛒 <span id="cart-num">0</span></button>
+        <button class="burger">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Lobby View: ໜ້າຫຼັກແນະນຳສິນຄ້າຂາຍດີ ແລະ ໝວດໝູ່ -->
+  <main id="lobby-view">
+    <section class="hero" id="home">
+      <div class="container hero-box">
+        <div>
+          <small class="tag">ຮ້ານສະດວກຊື້ອອນລາຍ 24 ຊົ່ວໂມງ</small>
+          <h1>ສິນຄ້າຄົບຄັນ <br><span>ສົ່ງໄວຮອດໜ້າບ້ານ</span></h1>
+          <p>ເຂົ້າໜົມ, ເຄື່ອງດື່ມ, ໝີ່ສຳເລັດຮູບ ແລະ ເຄື່ອງໃຊ້ຈຳເປັນ ກວ່າ 90 ລາຍການ</p>
+          <a href="#bestsellers" class="btn">ສິນຄ້າຂາຍດີ</a>
+          <a href="#categories" class="btn btn-line">ເລືອກໝວດໝູ່</a>
+        </div>
+        <img class="hero-pic" src="store_hero.jpg" alt="ຮ້ານສະດວກຊື້ RAIN MART">
+      </div>
+    </section>
+
+    <section class="products" id="bestsellers">
+      <div class="container">
+        <div class="title-row">
+          <div>
+            <h2>ສິນຄ້າຂາຍດີ ແລະ ຍອດນິຍົມ</h2>
+            <p class="section-sub">ລາຍການສິນຄ້າທີ່ລູກຄ້າສັ່ງຊື້ຫຼາຍທີ່ສຸດປະຈຳຮ້ານ</p>
+          </div>
+          <div>
+            <button class="arrow" id="prev">‹</button>
+            <button class="arrow" id="next">›</button>
+          </div>
+        </div>
+
+        <div class="tabs" id="lobby-tabs">
+          <button class="active" data-filter="all">ທັງໝົດ</button>
+          <button data-filter="bestseller">🔥 ຂາຍດີ</button>
+          <button data-filter="popular">⭐ ຍອດນິຍົມ</button>
+        </div>
+
+        <div class="slider" id="slider"></div>
+      </div>
+    </section>
+
+    <section class="categories-section" id="categories">
+      <div class="container">
+        <div class="title-row">
+          <div>
+            <h2>ໝວດໝູ່ສິນຄ້າທັງໝົດ</h2>
+            <p class="section-sub">ກົດເລືອກໝວດໝູ່ເພື່ອເບິ່ງສິນຄ້າທັງໝົດໃນໝວດນັ້ນ</p>
+          </div>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Category View: ໜ້າສະແດງສິນຄ້າຕາມໝວດໝູ່ທີ່ເລືອກ -->
+  <section class="category-view hidden" id="category-view">
+    <div class="container">
+      <div class="cat-topbar">
+        <button class="back-btn" id="back-lobby">← ກັບຄືນໜ້າຫຼັກ (Lobby)</button>
+        <span class="cat-count" id="cat-count"></span>
+      </div>
+
+      <h2 id="cat-title">ໝວດໝູ່ສິນຄ້າ</h2>
+      <div class="tabs cat-switch-tabs" id="cat-switch-tabs"></div>
+
+      <div class="product-grid" id="category-products"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>ຊ່ອງທາງການຕິດຕໍ່</h2>
+      <p>ສົນໃຈສິນຄ້າ ທັກມາໄດ້ເລີຍ</p>
+
+      <div class="contact-list">
+        <a href="https://www.facebook.com/profile.php?id=100075437138723" target="_blank" rel="noopener noreferrer" class="fb">Facebook</a>
+        <a href="https://wa.me/8562059230201" target="_blank" rel="noopener noreferrer" class="wa">WhatsApp</a>
+        <a href="https://www.tiktok.com/@imokays1" target="_blank" rel="noopener noreferrer" class="tt">TikTok</a>
+        <a href="tel:02059230201" class="call">ໂທ 020 5923 0201</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 RAIN MART</footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="product-modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+      <button class="modal-close" id="close-modal" aria-label="ປິດ">✕</button>
+      <div class="modal-body">
+        <div class="modal-pic">
+          <img id="modal-img" src="" alt="">
+        </div>
+        <div class="modal-info">
+          <small class="modal-meta" id="modal-meta"></small>
+          <h3 id="modal-name"></h3>
+          <div class="modal-price-row">
+            <span class="modal-unit-price" id="modal-unit-price"></span>
+            <span class="modal-save" id="modal-save"></span>
+          </div>
+
+          <div class="wholesale-box">
+            <h4>📦 ຕາຕະລາງລາຄາສົ່ງ</h4>
+            <div class="tier-list" id="modal-tiers"></div>
+          </div>
+
+          <div class="modal-qty-row">
+            <label for="modal-qty-input">ຈຳນວນ:</label>
+            <div class="modal-qty-ctrl">
+              <button type="button" id="modal-qty-minus">-</button>
+              <input type="number" id="modal-qty-input" value="1" min="1" max="999">
+              <button type="button" id="modal-qty-plus">+</button>
+            </div>
+            <div class="quick-qty">
+              <button type="button" data-qty="1">1</button>
+              <button type="button" data-qty="6">6</button>
+              <button type="button" data-qty="12">12</button>
+            </div>
+          </div>
+
+          <div class="modal-summary">
+            <span>ລວມທັງໝົດ:</span>
+            <b id="modal-subtotal">0 ກີບ</b>
+          </div>
+
+          <button class="modal-add-btn" id="modal-add-cart">🛒 ເພີ່ມໃສ່ກະຕ່າ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-box" id="cart-box">
+    <div class="cart-head">
+      <h3>ກະຕ່າສິນຄ້າ</h3>
+      <button id="close-cart">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-foot">
+      <p>ລວມ: <b id="total">0 ກີບ</b></p>
+      <button id="order">ສັ່ງຊື້ທາງ WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal (Address + Payment + BCEL ONE QR) -->
+  <div class="modal-overlay" id="checkout-overlay">
+    <div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="modal-close" id="close-checkout" aria-label="ປິດ">✕</button>
+
+      <div class="checkout-header">
+        <h3 id="checkout-title">📦 ຂໍ້ມູນການຈັດສົ່ງ ແລະ ຊຳລະເງິນ</h3>
+        <div class="checkout-steps">
+          <div class="step-pill active" id="pill-step-1">
+            <span>1</span> ທີ່ຢູ່ຈັດສົ່ງ
+          </div>
+          <div class="step-line"></div>
+          <div class="step-pill" id="pill-step-2">
+            <span>2</span> ຊຳລະເງິນ
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1: Delivery Location -->
+      <div class="checkout-step" id="checkout-step-1">
+        <div class="form-section">
+          <label class="section-label">ເລືອກພື້ນທີ່ຈັດສົ່ງ</label>
+          <div class="zone-grid">
+            <button type="button" class="zone-card active" id="zone-vientiane" data-zone="vientiane">
+              <div class="zone-icon">📍</div>
+              <div class="zone-text">
+                <strong>ນະຄອນຫຼວງວຽງຈັນ</strong>
+                <small>ປັກໝຸດຕຳແໜ່ງບ້ານ · ຮັບຈ່າຍປາຍທາງໄດ້</small>
+              </div>
+            </button>
+            <button type="button" class="zone-card" id="zone-province" data-zone="province">
+              <div class="zone-icon">🚚</div>
+              <div class="zone-text">
+                <strong>ຕ່າງແຂວງ (ທົ່ວລາວ)</strong>
+                <small>ເລືອກຂົນສົ່ງ ແລະ ສາຂາປາຍທາງ</small>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cust-name">ຊື່ຜູ້ຮັບ <span class="req">*</span></label>
+            <input type="text" id="cust-name" placeholder="ເຊັ່ນ: ທ້າວ ສົມຊາຍ" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="cust-phone">ເບີໂທ / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="cust-phone" placeholder="ເຊັ່ນ: 020 5555 1234" autocomplete="tel">
+          </div>
+        </div>
+
+        <!-- Vientiane Capital: Map Pinning (Grab/Loca Style) -->
+        <div id="vientiane-fields">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="vte-district">ເມືອງ (ເລືອກແລ້ວແຜນທີ່ຈະເລື່ອນໄປໃຫ້) <span class="req">*</span></label>
+              <select id="vte-district">
+                <option value="">-- ເລືອກເມືອງ --</option>
+                <option value="ເມືອງຈັນທະບູລີ">ເມືອງຈັນທະບູລີ</option>
+                <option value="ເມືອງສີໂຄດຕະບອງ">ເມືອງສີໂຄດຕະບອງ</option>
+                <option value="ເມືອງໄຊເສດຖາ">ເມືອງໄຊເສດຖາ</option>
+                <option value="ເມືອງສີສັດຕະນາກ">ເມືອງສີສັດຕະນາກ</option>
+                <option value="ເມືອງນາຊາຍທອງ">ເມືອງນາຊາຍທອງ</option>
+                <option value="ເມືອງໄຊທານີ">ເມືອງໄຊທານີ</option>
+                <option value="ເມືອງຫາດຊາຍຟອງ">ເມືອງຫາດຊາຍຟອງ</option>
+                <option value="ເມືອງສັງທອງ">ເມືອງສັງທອງ</option>
+                <option value="ເມືອງປາກງື່ມ">ເມືອງປາກງື່ມ</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="vte-detail">ບ້ານ / ຮ່ອມ / ຈຸດສັງເກດ</label>
+              <input type="text" id="vte-detail" placeholder="ເຊັ່ນ: ບ້ານໂພນຕ້ອງ, ຮ່ອມ 5, ປະຕູສີຂາວ">
+            </div>
+          </div>
+
+          <div class="map-select-prompt" id="vte-map-prompt">
+            👆 ກະລຸນາເລືອກ <b>ເມືອງ</b> ດ້ານເທິງກ່ອນ ເພື່ອສະແດງແຜນທີ່ປັກໝຸດຕຳແໜ່ງບ້ານຂອງທ່ານ
+          </div>
+
+          <div class="form-group hidden" id="vte-map-section">
+            <div class="map-label-row">
+              <label>ປັກໝຸດຕຳແໜ່ງບ້ານໃນ ນະຄອນຫຼວງວຽງຈັນ <span class="req">*</span></label>
+              <div class="map-type-toggle">
+                <button type="button" class="map-type-btn active" id="btn-map-road">🗺️ ແຜນທີ່</button>
+                <button type="button" class="map-type-btn" id="btn-map-sat">🛰️ ດາວທຽມ</button>
+              </div>
+            </div>
+
+            <div class="map-search-wrap">
+              <input type="text" id="map-search-input" placeholder="🔍 ຄົ້ນຫາຊື່ບ້ານ, ຖະໜົນ, ຕະຫຼາດ ຫຼື ສະຖານທີ່ໃນວຽງຈັນ..." autocomplete="off">
+              <button type="button" class="map-search-btn" id="btn-map-search">ຄົ້ນຫາ</button>
+              <div class="map-search-results hidden" id="map-search-results"></div>
+            </div>
+
+            <p class="map-hint">ລາກແຜນທີ່ເພື່ອເລື່ອນໝຸດສີແດງຕົງກາງໃຫ້ຕົງກັບເຮືອນຂອງທ່ານ (ແນະນຳກົດໂໝດ 🛰️ ດາວທຽມ ເພື່ອເຫັນຫຼັງຄາເຮືອນ)</p>
+            <div class="map-wrapper">
+              <div id="vientiane-map"></div>
+              <div class="center-pin-overlay" id="center-pin-overlay" aria-hidden="true">
+                <div class="center-pin-head"></div>
+                <div class="center-pin-shadow"></div>
+              </div>
+            </div>
+            <div class="pin-status" id="pin-status">📍 ຕຳແໜ່ງໝຸດ: 17.97570, 102.63310 (ລາກແຜນທີ່ໃຫ້ໝຸດຕົງກັບເຮືອນຂອງທ່ານ)</div>
+          </div>
+        </div>
+
+        <!-- Other Provinces: Shipping Branch -->
+        <div id="province-fields" class="hidden">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prov-select">ແຂວງປາຍທາງ <span class="req">*</span></label>
+              <select id="prov-select">
+                <option value="">-- ເລືອກແຂວງ --</option>
+                <option value="ແຂວງຫຼວງພະບາງ">ແຂວງຫຼວງພະບາງ</option>
+                <option value="ແຂວງສະຫວັນນະເຂດ">ແຂວງສະຫວັນນະເຂດ</option>
+                <option value="ແຂວງຈຳປາສັກ">ແຂວງຈຳປາສັກ</option>
+                <option value="ແຂວງວຽງຈັນ">ແຂວງວຽງຈັນ</option>
+                <option value="ແຂວງຄຳມ່ວນ">ແຂວງຄຳມ່ວນ</option>
+                <option value="ແຂວງບໍລິຄຳໄຊ">ແຂວງບໍລິຄຳໄຊ</option>
+                <option value="ແຂວງຊຽງຂວາງ">ແຂວງຊຽງຂວາງ</option>
+                <option value="ແຂວງອຸດົມໄຊ">ແຂວງອຸດົມໄຊ</option>
+                <option value="ແຂວງຫຼວງນ້ຳທາ">ແຂວງຫຼວງນ້ຳທາ</option>
+                <option value="ແຂວງບໍ່ແກ້ວ">ແຂວງບໍ່ແກ້ວ</option>
+                <option value="ແຂວງໄຊຍະບູລີ">ແຂວງໄຊຍະບູລີ</option>
+                <option value="ແຂວງຫົວພັນ">ແຂວງຫົວພັນ</option>
+                <option value="ແຂວງຜົ້ງສາລີ">ແຂວງຜົ້ງສາລີ</option>
+                <option value="ແຂວງສາລະວັນ">ແຂວງສາລະວັນ</option>
+                <option value="ແຂວງເຊກອງ">ແຂວງເຊກອງ</option>
+                <option value="ແຂວງອັດຕະປື">ແຂວງອັດຕະປື</option>
+                <option value="ແຂວງໄຊສົມບູນ">ແຂວງໄຊສົມບູນ</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="shipping-company">ບໍລິສັດຂົນສົ່ງ <span class="req">*</span></label>
+              <select id="shipping-company">
+                <option value="ອານຸສິດ (Anousith Express)">ອານຸສິດ (Anousith Express)</option>
+                <option value="ຮຸ່ງອາລຸນ (HAL Logistics)">ຮຸ່ງອາລຸນ (HAL Logistics)</option>
+                <option value="ມີໄຊ (Mixay Express)">ມີໄຊ (Mixay Express)</option>
+                <option value="ຝາກລົດເມ / ຂົນສົ່ງອື່ນໆ">ຝາກລົດເມ / ຂົນສົ່ງອື່ນໆ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prov-branch">ສາຂາຂົນສົ່ງ / ຈຸດຮັບເຄື່ອງ <span class="req">*</span></label>
+            <input type="text" id="prov-branch" placeholder="ເຊັ່ນ: ສາຂາຕະຫຼາດຫຼັກ 2 ປາກເຊ ຫຼື ສາຂາເມືອງໂພນສະຫວັນ">
+          </div>
+
+          <div class="form-group">
+            <label for="prov-note">ໝາຍເຫດເພີ່ມເຕີມ (ຖ້າມີ)</label>
+            <input type="text" id="prov-note" placeholder="ເຊັ່ນ: ຝາກເກັບປາຍທາງຄ່າຂົນສົ່ງ">
+          </div>
+        </div>
+
+        <div class="form-error hidden" id="step1-error"></div>
+
+        <div class="checkout-footer-bar">
+          <div class="checkout-total-mini">
+            <span>ຍອດລວມສິນຄ້າ:</span>
+            <b id="step1-total">0 ກີບ</b>
+          </div>
+          <button type="button" class="btn-primary-checkout" id="btn-to-payment">ໄປຂັ້ນຕອນຊຳລະເງິນ →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Payment Method & BCEL ONE QR -->
+      <div class="checkout-step hidden" id="checkout-step-2">
+        <div class="address-summary-box">
+          <div class="addr-sum-text">
+            <small>ທີ່ຢູ່ຈັດສົ່ງ</small>
+            <p id="summary-address-text"></p>
+          </div>
+          <button type="button" class="btn-edit-addr" id="btn-back-step1">← ແກ້ໄຂ</button>
+        </div>
+
+        <div class="form-section">
+          <label class="section-label">ເລືອກຊ່ອງທາງການຊຳລະເງິນ</label>
+          <div class="payment-options">
+            <label class="pay-card" id="pay-card-cod">
+              <input type="radio" name="paymentMethod" value="cod">
+              <div class="pay-card-body">
+                <div class="pay-card-top">
+                  <span class="pay-title">💵 ຈ່າຍປາຍທາງ (COD)</span>
+                  <span class="pay-badge cod-badge" id="cod-badge">ຈ່າຍຕອນຮັບເຄື່ອງ</span>
+                </div>
+                <small id="cod-desc">ຊຳລະເງິນສົດ ຫຼື ໂອນໃຫ້ພະນັກງານຈັດສົ່ງເມື່ອໄດ້ຮັບສິນຄ້າ</small>
+              </div>
+            </label>
+
+            <label class="pay-card" id="pay-card-deposit">
+              <input type="radio" name="paymentMethod" value="deposit20">
+              <div class="pay-card-body">
+                <div class="pay-card-top">
+                  <span class="pay-title">💳 ມັດຈຳ 20% (BCEL ONE)</span>
+                  <span class="pay-badge deposit-badge" id="deposit-amount-badge">0 ກີບ</span>
+                </div>
+                <small id="deposit-desc">ໂອນມັດຈຳ 20% ຜ່ານ QR BCEL One · ທີ່ເຫຼືອ 80% ຈ່າຍປາຍທາງ</small>
+              </div>
+            </label>
+
+            <label class="pay-card" id="pay-card-full">
+              <input type="radio" name="paymentMethod" value="full">
+              <div class="pay-card-body">
+                <div class="pay-card-top">
+                  <span class="pay-title">📱 ຈ່າຍຕົ້ນທາງ 100% (BCEL ONE)</span>
+                  <span class="pay-badge full-badge" id="full-amount-badge">0 ກີບ</span>
+                </div>
+                <small>ສະແກນ QR BCEL One ໂອນເຕັມຈຳນວນ ຈັດສົ່ງໄວທັນທີ</small>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- BCEL ONE QR Panel -->
+        <div class="bcel-qr-panel hidden" id="bcel-qr-panel">
+          <div class="bcel-header">
+            <div class="bcel-logo-row">
+              <span class="bcel-tag">BCEL ONE</span>
+              <span class="laoqr-tag">LaoQR</span>
+            </div>
+            <span class="bcel-ref" id="qr-order-ref">Ref: RM-000000</span>
+          </div>
+
+          <div class="bcel-amount-box">
+            <small id="qr-amount-label">ຍອດທີ່ຕ້ອງໂອນ (ກີບ)</small>
+            <div class="bcel-amount-val" id="qr-pay-amount">0 ກີບ</div>
+            <div class="bcel-remain hidden" id="qr-remain-row">
+              ຍອດຄົງເຫຼືອຈ່າຍປາຍທາງ (80%): <b id="qr-remain-amount">0 ກີບ</b>
+            </div>
+          </div>
+
+          <div class="bcel-qr-wrap">
+            <canvas id="bcel-qr-canvas" width="210" height="210"></canvas>
+          </div>
+
+          <div class="bcel-account-info">
+            <div><span>ຊື່ບັນຊີ:</span> <strong id="bcel-acc-name">RAIN MART</strong></div>
+            <div><span>ເລກບັນຊີ / ຮ້ານຄ້າ:</span> <strong id="bcel-acc-num">010-12-00-01234567-001</strong></div>
+          </div>
+
+          <div class="bcel-actions">
+            <a href="#" class="bcel-open-btn" id="btn-open-bcel">📲 ເປີດແອັບ BCEL One</a>
+            <button type="button" class="bcel-sec-btn" id="btn-download-qr">⬇️ ບັນທຶກ QR</button>
+            <button type="button" class="bcel-sec-btn" id="btn-copy-acc">📋 ຄັດລອກເລກບັນຊີ</button>
+          </div>
+
+          <p class="bcel-note">
+            ℹ️ ຫຼັງຈາກໂອນເງິນຜ່ານ BCEL One ສຳເລັດແລ້ວ, ກະລຸນາກົດປຸ່ມດ້ານລຸ່ມເພື່ອສົ່ງອໍເດີ ແລະ ແນບຮູບສະລິບໂອນເງິນໃນ WhatsApp
+          </p>
+        </div>
+
+        <div class="checkout-footer-bar">
+          <div class="checkout-total-mini">
+            <span id="final-pay-label">ຍອດລວມທັງໝົດ:</span>
+            <b id="step2-total">0 ກີບ</b>
+          </div>
+          <button type="button" class="btn-wa-confirm" id="btn-confirm-wa">✅ ຢືນຢັນ ແລະ ສົ່ງໄປ WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAIN MART - Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Login View -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">RAIN<span>MART</span></div>
+      <p class="login-sub">ระบบจัดการร้านค้าหลังบ้าน (Admin Dashboard)</p>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">อีเมลผู้ดูแลระบบ</label>
+          <input type="email" id="login-email" value="admin@rainmart.la" required>
+        </div>
+        <div class="field">
+          <label for="login-password">รหัสผ่าน</label>
+          <input type="password" id="login-password" value="Admin@1234!" required>
+        </div>
+        <div class="form-msg error hidden" id="login-error"></div>
+        <button type="submit" class="btn-primary full" id="btn-login">เข้าสู่ระบบ Admin</button>
+      </form>
+
+      <div class="login-hint">
+        <small>บัญชีทดสอบเริ่มต้น: <code>admin@rainmart.la</code> / <code>Admin@1234!</code></small><br>
+        <a href="/">← กลับไปหน้าร้าน RAIN MART</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Admin App -->
+  <div class="admin-app hidden" id="admin-app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">RAIN<span>MART</span></div>
+        <small>Admin Panel</small>
+      </div>
+
+      <nav class="side-nav">
+        <button type="button" class="nav-item active" data-tab="dashboard">📊 ภาพรวมร้านค้า</button>
+        <button type="button" class="nav-item" data-tab="orders">🧾 จัดการออเดอร์ <span class="badge-pill hidden" id="nav-pending-badge">0</span></button>
+        <button type="button" class="nav-item" data-tab="products">📦 จัดการสินค้า & สต็อก</button>
+        <button type="button" class="nav-item" data-tab="security">🛡️ Security Audit Logs</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="admin-user-box">
+          <strong id="admin-name">Admin</strong>
+          <small id="admin-email">admin@rainmart.la</small>
+        </div>
+        <a href="/" class="side-link" target="_blank">🏪 เปิดหน้าร้าน</a>
+        <button type="button" class="side-logout" id="btn-logout">🚪 ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menu-toggle">☰</button>
+          <h1 id="page-title">ภาพรวมร้านค้า (Dashboard)</h1>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-outline" id="btn-refresh">🔄 รีเฟรชข้อมูล</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section class="tab-panel" id="tab-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">💰 ยอดขายรวมทั้งหมด</div>
+            <div class="kpi-value" id="kpi-total-sales">0 ກີບ</div>
+            <small class="kpi-sub" id="kpi-confirmed-sales">ยืนยันชำระแล้ว: 0 ກີບ</small>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">🧾 จำนวนออเดอร์ทั้งหมด</div>
+            <div class="kpi-value" id="kpi-total-orders">0</div>
+            <small class="kpi-sub" id="kpi-order-breakdown">รอตรวจ: 0 · กำลังส่ง: 0</small>
+          </div>
+          <div class="kpi-card warn">
+            <div class="kpi-label">⚠️ สินค้าสต็อกใกล้หมด (≤ 10)</div>
+            <div class="kpi-value" id="kpi-low-stock">0</div>
+            <small class="kpi-sub" id="kpi-out-stock">หมดสต็อกแล้ว: 0 รายการ</small>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">📦 สินค้าทั้งหมดในระบบ</div>
+            <div class="kpi-value" id="kpi-total-products">0</div>
+            <small class="kpi-sub" id="kpi-total-users">สมาชิกผู้ใช้: 0 คน</small>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>⚠️ รายการสินค้าสต็อกใกล้หมด</h3>
+              <button type="button" class="link-btn" id="btn-see-low-stock">ดูทั้งหมด →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>สินค้า</th>
+                    <th>ราคา</th>
+                    <th>คงเหลือ</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-low-stock-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>🔥 สินค้าขายดี Top 5</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>สินค้า</th>
+                    <th>ขายแล้ว</th>
+                    <th>ยอดขาย</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-top-products-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top: 18px;">
+          <div class="panel-head">
+            <h3>🧾 ออเดอร์ล่าสุด</h3>
+            <button type="button" class="link-btn" id="btn-see-all-orders">จัดการทั้งหมด →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>รหัสออเดอร์</th>
+                  <th>ลูกค้า</th>
+                  <th>ชำระเงิน</th>
+                  <th>ยอดรวม</th>
+                  <th>สถานะ</th>
+                  <th>เลขพัสดุ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="dash-recent-orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ORDERS -->
+      <section class="tab-panel hidden" id="tab-orders">
+        <div class="toolbar">
+          <input type="text" id="order-search" placeholder="🔍 ค้นหารหัสออเดอร์, ชื่อลูกค้า, เบอร์โทร, เลขพัสดุ...">
+          <select id="order-status-filter">
+            <option value="all">สถานะทั้งหมด</option>
+            <option value="pending">⏳ รอดำเนินการ (pending)</option>
+            <option value="paid">💳 ชำระเงินแล้ว (paid)</option>
+            <option value="shipped">🚚 จัดส่งแล้ว (shipped)</option>
+            <option value="delivered">✅ ส่งสำเร็จ (delivered)</option>
+            <option value="cancelled">❌ ยกเลิก (cancelled)</option>
+          </select>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>รหัสออเดอร์</th>
+                  <th>ลูกค้า / เบอร์โทร</th>
+                  <th>พื้นที่จัดส่ง</th>
+                  <th>ชำระเงิน</th>
+                  <th>ยอดรวม</th>
+                  <th>สถานะ</th>
+                  <th>เลขพัสดุ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRODUCTS -->
+      <section class="tab-panel hidden" id="tab-products">
+        <div class="toolbar">
+          <input type="text" id="prod-search" placeholder="🔍 ค้นหาชื่อสินค้า หรือ แบรนด์...">
+          <select id="prod-cat-filter">
+            <option value="all">หมวดหมู่ทั้งหมด</option>
+            <option value="snacks">🍿 เຂົ້າໜົມ (snacks)</option>
+            <option value="beverages">🥤 ເຄື່ອງດື່ມ (beverages)</option>
+            <option value="instant_noodles">🍜 ໝີ່ສຳເລັດຮູບ (instant_noodles)</option>
+            <option value="essentials">🧴 ເຄື່ອງໃຊ້ຈຳເປັນ (essentials)</option>
+            <option value="condoms">🛡️ ຖົງຢາງອະນາໄມ (condoms)</option>
+            <option value="toys">🧸 ເຄື່ອງຫຼິ້ນ (toys)</option>
+          </select>
+          <label class="check-pill">
+            <input type="checkbox" id="prod-low-stock-only"> เฉพาะสต็อกใกล้หมด (≤ 10)
+          </label>
+          <button type="button" class="btn-primary" id="btn-add-product">+ เพิ่มสินค้าใหม่</button>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>รูป</th>
+                  <th>ชื่อสินค้า / แบรนด์</th>
+                  <th>หมวดหมู่</th>
+                  <th>ราคา (ກີບ)</th>
+                  <th>สต็อก</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- TAB 4: SECURITY AUDIT LOGS -->
+      <section class="tab-panel hidden" id="tab-security">
+        <div class="toolbar">
+          <select id="audit-severity-filter">
+            <option value="">ความรุนแรงทั้งหมด</option>
+            <option value="critical">🔴 critical (IDOR / Malicious Upload / Token Reuse)</option>
+            <option value="warn">🟠 warn (Failed Login / Rate Limit / Unauthorized)</option>
+            <option value="info">🔵 info (Login / Logout / Admin Actions)</option>
+          </select>
+          <select id="audit-event-filter">
+            <option value="all">เหตุการณ์ทั้งหมด</option>
+            <option value="LOGIN_FAILED">LOGIN_FAILED</option>
+            <option value="IDOR_ATTEMPT">IDOR_ATTEMPT</option>
+            <option value="MALICIOUS_UPLOAD_BLOCKED">MALICIOUS_UPLOAD_BLOCKED</option>
+            <option value="RATE_LIMIT_EXCEEDED">RATE_LIMIT_EXCEEDED</option>
+            <option value="REFRESH_TOKEN_REUSE_DETECTED">REFRESH_TOKEN_REUSE_DETECTED</option>
+            <option value="ADMIN_ORDER_STATUS_UPDATED">ADMIN_ORDER_STATUS_UPDATED</option>
+            <option value="ADMIN_PRODUCT_UPDATED">ADMIN_PRODUCT_UPDATED</option>
+          </select>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>เวลา</th>
+                  <th>ระดับ</th>
+                  <th>เหตุการณ์</th>
+                  <th>ผู้ใช้งาน</th>
+                  <th>IP / เส้นทาง</th>
+                  <th>รายละเอียด</th>
+                </tr>
+              </thead>
+              <tbody id="audit-logs-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product CRUD Modal -->
+  <div class="modal-backdrop hidden" id="product-modal">
+    <div class="modal-dialog">
+      <button type="button" class="modal-x" id="close-prod-modal">✕</button>
+      <h3 id="prod-modal-title">เพิ่มสินค้าใหม่</h3>
+
+      <form id="product-form">
+        <input type="hidden" id="prod-id">
+        <div class="field">
+          <label for="prod-name">ชื่อสินค้า *</label>
+          <input type="text" id="prod-name" required>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="prod-category">หมวดหมู่ *</label>
+            <select id="prod-category" required>
+              <option value="snacks">snacks (ເຂົ້າໜົມ)</option>
+              <option value="beverages">beverages (ເຄື່ອງດື່ມ)</option>
+              <option value="instant_noodles">instant_noodles (ໝີ່ສຳເລັດຮູບ)</option>
+              <option value="essentials">essentials (ເຄື່ອງໃຊ້ຈຳເປັນ)</option>
+              <option value="condoms">condoms (ຖົງຢາງອະນາໄມ)</option>
+              <option value="toys">toys (ເຄື່ອງຫຼິ້ນ)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prod-featured">ป้ายแนะนำ</label>
+            <select id="prod-featured">
+              <option value="">ปกติ</option>
+              <option value="bestseller">🔥 ขายดี (bestseller)</option>
+              <option value="popular">⭐ ยอดนิยม (popular)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="prod-brand">แบรนด์</label>
+            <input type="text" id="prod-brand" placeholder="เช่น Lay's, Nestlé">
+          </div>
+          <div class="field">
+            <label for="prod-size">ขนาด / ปริมาณ</label>
+            <input type="text" id="prod-size" placeholder="เช่น 50 g, 600 mL">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="prod-price">ราคา (ກີບ) *</label>
+            <input type="number" id="prod-price" min="0" step="500" required>
+          </div>
+          <div class="field">
+            <label for="prod-stock">จำนวนสต็อก *</label>
+            <input type="number" id="prod-stock" min="0" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="prod-img-url">ลิงก์รูปภาพ (หรืออัปโหลดไฟล์ด้านล่าง)</label>
+          <input type="text" id="prod-img-url" placeholder="convenience_store_dataset/images/...">
+        </div>
+        <div class="field">
+          <label for="prod-img-file">อัปโหลดรูปภาพใหม่ (ไม่บังคับ)</label>
+          <input type="file" id="prod-img-file" accept="image/*">
+        </div>
+        <div class="form-msg error hidden" id="prod-form-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-prod-modal">ยกเลิก</button>
+          <button type="submit" class="btn-primary">💾 บันทึกสินค้า</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Detail & Status Modal -->
+  <div class="modal-backdrop hidden" id="order-modal">
+    <div class="modal-dialog wide">
+      <button type="button" class="modal-x" id="close-order-modal">✕</button>
+      <h3 id="ord-modal-title">รายละเอียดออเดอร์</h3>
+
+      <div class="order-detail-meta" id="ord-modal-meta"></div>
+
+      <div class="order-items-box">
+        <h4>รายการสินค้า</h4>
+        <div id="ord-modal-items"></div>
+      </div>
+
+      <div class="order-slip-box" id="ord-slip-box">
+        <h4>หลักฐานการโอนเงิน (สลิป)</h4>
+        <div id="ord-slip-preview">ยังไม่มีการอัปโหลดสลิป</div>
+        <div class="slip-upload-row">
+          <input type="file" id="ord-slip-file" accept="image/*">
+          <button type="button" class="btn-outline" id="btn-upload-slip">📤 อัปโหลดสลิป</button>
+        </div>
+      </div>
+
+      <form id="order-status-form" class="status-update-box">
+        <input type="hidden" id="ord-id">
+        <div class="grid-2">
+          <div class="field">
+            <label for="ord-status">อัปเดตสถานะออเดอร์</label>
+            <select id="ord-status">
+              <option value="pending">⏳ pending (รอดำเนินการ)</option>
+              <option value="paid">💳 paid (ชำระเงินแล้ว)</option>
+              <option value="shipped">🚚 shipped (จัดส่งแล้ว)</option>
+              <option value="delivered">✅ delivered (ส่งสำเร็จ)</option>
+              <option value="cancelled">❌ cancelled (ยกเลิก & คืนสต็อก)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ord-tracking">เลขพัสดุ / รหัสขนส่ง</label>
+            <input type="text" id="ord-tracking" placeholder="เช่น ANS-LPB-12345">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ord-note">หมายเหตุ Admin</label>
+          <input type="text" id="ord-note" placeholder="บันทึกเพิ่มเติมสำหรับร้าน">
+        </div>
+        <div class="form-msg error hidden" id="ord-form-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-order-modal">ปิด</button>
+          <button type="submit" class="btn-primary">✅ บันทึกสถานะออเดอร์</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

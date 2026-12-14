@@ -1,0 +1,53 @@
+# Render.com Blueprint for RAIN MART (Single Service: Storefront + Admin + Express API + SQLite)
+services:
+  - type: web
+    name: rainmart-ecommerce
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm --prefix backend ci --omit=dev && npm --prefix backend run build
+    startCommand: node backend/server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: rainmart-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_PATH
+        value: /data/rainmart.db
+      - key: UPLOAD_DIR
+        value: /data/uploads
+      - key: LOG_DIR
+        value: /data/logs
+      - key: BCRYPT_ROUNDS
+        value: "12"
+      - key: JWT_ACCESS_EXPIRES_IN
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 7d
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: strict
+      - key: LOW_STOCK_THRESHOLD
+        value: "10"
+      # Replace with your real Render URL or custom HTTPS domain after first deploy
+      - key: CORS_ORIGINS
+        value: https://rainmart-ecommerce.onrender.com
+      - key: SEED_ADMIN_EMAIL
+        value: admin@rainmart.la
+      - key: SEED_ADMIN_PASSWORD
+        sync: false

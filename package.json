@@ -1,0 +1,15 @@
+{
+  "name": "rainmart-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RAIN MART Storefront + Secure Express API + Admin Dashboard",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "npm --prefix backend install --omit=dev && npm --prefix backend run build",
+    "start": "npm --prefix backend start",
+    "seed": "npm --prefix backend run seed",
+    "test:security": "npm --prefix backend run test:security"
+  }
+}
