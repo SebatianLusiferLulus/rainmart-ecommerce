@@ -1,7 +1,7 @@
 const API_BASE = window.location.origin.startsWith('http') ? window.location.origin : 'http://localhost:3000';
 
-// เก็บ Access Token ใน Memory เท่านั้น (ไม่เก็บลง localStorage เพื่อกัน XSS ขโมย Token)
-// ส่วน Refresh Token ถูกเก็บใน HttpOnly, SameSite=Strict Cookie โดย Server
+// ເກັບ Access Token ໃນ Memory ເທົ່ານັ້ນ (ບໍ່ເກັບໃນ localStorage ເພື່ອກັນ XSS ລັກ Token)
+// ສ່ວນ Refresh Token ຖືກເກັບໃນ HttpOnly, SameSite=Strict Cookie ໂດຍ Server
 let authToken = '';
 let currentTab = 'dashboard';
 let cachedOrders = [];
@@ -49,17 +49,18 @@ async function apiFetch(path, options = {}, _retried = false) {
   const res = await fetch(API_BASE + path, {
     ...options,
     headers,
-    credentials: 'include'
+    credentials: 'include',
+    cache: 'no-store'
   });
 
-  // หาก Access Token หมดอายุ (15 นาที) ให้หมุน Refresh Token อัตโนมัติแล้วลองใหม่ 1 ครั้ง
+  // ຖ້າ Access Token ໝົດອາຍຸ (15 ນາທີ) ໃຫ້ໝຸນ Refresh Token ອັດຕະໂນມັດແລ້ວລອງໃໝ່ 1 ຄັ້ງ
   if (res.status === 401 && !_retried && !path.startsWith('/api/auth/')) {
     const refreshed = await tryRefreshToken();
     if (refreshed) {
       return apiFetch(path, options, true);
     }
     await logout(false);
-    throw new Error('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+    throw new Error('ເຊສຊັນໝົດອາຍຸ ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່');
   }
 
   const data = await res.json().catch(() => ({}));
@@ -103,7 +104,7 @@ loginForm.addEventListener('submit', async e => {
     });
     if (data.user.role !== 'admin') {
       await logout(true);
-      throw new Error('บัญชีนี้ไม่ใช่ผู้ดูแลระบบ (Admin)');
+      throw new Error('ບັນຊີນີ້ບໍ່ແມ່ນຜູ້ດູແລລະບົບ (Admin)');
     }
     authToken = data.accessToken || data.token;
     enterAdminApp(data.user);
@@ -133,24 +134,35 @@ function switchTab(tab) {
   document.getElementById(`tab-${tab}`).classList.remove('hidden');
 
   const titles = {
-    dashboard: 'ภาพรวมร้านค้า (Dashboard)',
-    orders: 'จัดการออเดอร์ (Orders)',
-    products: 'จัดการสินค้า & สต็อก (Products)',
-    security: 'บันทึกความปลอดภัย (Security Audit Logs)'
+    dashboard: 'ພາບລວມຮ້ານຄ້າ (Dashboard)',
+    orders: 'ຈັດການອໍເດີ (Orders)',
+    products: 'ຈັດການສິນຄ້າ & ສະຕັອກ (Products)',
+    security: 'ບັນທຶກຄວາມປອດໄພ (Security Audit Logs)'
   };
   document.getElementById('page-title').innerText = titles[tab] || 'Admin';
 
-  if (tab === 'dashboard') loadDashboard();
-  else if (tab === 'orders') loadOrders();
-  else if (tab === 'products') loadProducts();
-  else if (tab === 'security') loadAuditLogs();
+  if (tab === 'dashboard') return loadDashboard();
+  if (tab === 'orders') return loadOrders();
+  if (tab === 'products') return loadProducts();
+  if (tab === 'security') return loadAuditLogs();
 }
 
 document.querySelectorAll('.nav-item').forEach(btn => {
   btn.onclick = () => switchTab(btn.dataset.tab);
 });
 
-document.getElementById('btn-refresh').onclick = () => switchTab(currentTab);
+document.getElementById('btn-refresh').onclick = async () => {
+  const btn = document.getElementById('btn-refresh');
+  btn.disabled = true;
+  btn.innerText = '⏳ ກຳລັງຣີເຟຣຊ...';
+  try {
+    await switchTab(currentTab);
+    showToast('ຣີເຟຣຊຂໍ້ມູນຫຼ້າສຸດຮຽບຮ້ອຍແລ້ວ');
+  } finally {
+    btn.disabled = false;
+    btn.innerText = '🔄 ຣີເຟຣຊຂໍ້ມູນ';
+  }
+};
 document.getElementById('btn-see-all-orders').onclick = () => switchTab('orders');
 document.getElementById('btn-see-low-stock').onclick = () => {
   document.getElementById('prod-low-stock-only').checked = true;
@@ -166,14 +178,14 @@ async function loadDashboard() {
     const s = data.summary;
 
     document.getElementById('kpi-total-sales').innerText = formatLak(s.totalSales);
-    document.getElementById('kpi-confirmed-sales').innerText = `ยืนยันชำระแล้ว: ${formatLak(s.confirmedSales)}`;
+    document.getElementById('kpi-confirmed-sales').innerText = `ຢືນຢັນຊຳລະແລ້ວ: ${formatLak(s.confirmedSales)}`;
     document.getElementById('kpi-total-orders').innerText = s.totalOrders;
     document.getElementById('kpi-order-breakdown').innerText =
-      `รอตรวจ: ${s.pendingOrders} · ชำระแล้ว: ${s.paidOrders} · กำลังส่ง: ${s.shippedOrders}`;
+      `ລໍຖ້າກວດ: ${s.pendingOrders} · ຊຳລະແລ້ວ: ${s.paidOrders} · ກຳລັງສົ່ງ: ${s.shippedOrders}`;
     document.getElementById('kpi-low-stock').innerText = s.lowStockCount;
-    document.getElementById('kpi-out-stock').innerText = `หมดสต็อกแล้ว: ${s.outOfStockCount} รายการ`;
+    document.getElementById('kpi-out-stock').innerText = `ໝົດສະຕັອກແລ້ວ: ${s.outOfStockCount} ລາຍການ`;
     document.getElementById('kpi-total-products').innerText = s.totalProducts;
-    document.getElementById('kpi-total-users').innerText = `สมาชิกผู้ใช้: ${s.totalUsers} คน`;
+    document.getElementById('kpi-total-users').innerText = `ສະມາຊິກຜູ້ໃຊ້: ${s.totalUsers} ຄົນ`;
 
     const pendingBadge = document.getElementById('nav-pending-badge');
     if (s.pendingOrders > 0) {
@@ -193,12 +205,12 @@ async function loadDashboard() {
         <tr>
           <td><strong>${p.name}</strong><br><small style="color:#6b7280;">${p.brand || p.category}</small></td>
           <td>${formatLak(p.price)}</td>
-          <td><span class="stock-badge ${p.stock === 0 ? 'stock-zero' : 'stock-low'}">${p.stock} ชิ้น</span></td>
-          <td><button class="btn-sm" onclick="quickRestock(${p.id}, ${p.stock})">+ เติมสต็อก</button></td>
+          <td><span class="stock-badge ${p.stock === 0 ? 'stock-zero' : 'stock-low'}">${p.stock} ຊິ້ນ</span></td>
+          <td><button type="button" class="btn-sm" data-action="restock" data-id="${p.id}" data-stock="${p.stock}" data-name="${escapeAttr(p.name)}">+ ເຕີມສະຕັອກ</button></td>
         </tr>`
           )
           .join('')
-      : '<tr><td colspan="4" style="text-align:center;color:#6b7280;">สต็อกสินค้าปกติทุกรายการ 🎉</td></tr>';
+      : '<tr><td colspan="4" style="text-align:center;color:#6b7280;">ສະຕັອກສິນຄ້າປົກກະຕິທຸກລາຍການ 🎉</td></tr>';
 
     // Top products
     const topBody = document.getElementById('dash-top-products-body');
@@ -208,12 +220,12 @@ async function loadDashboard() {
             tp => `
         <tr>
           <td><strong>${tp.product_name}</strong></td>
-          <td>${tp.total_sold} ชิ้น</td>
+          <td>${tp.total_sold} ຊິ້ນ</td>
           <td>${formatLak(tp.total_revenue)}</td>
         </tr>`
           )
           .join('')
-      : '<tr><td colspan="3" style="text-align:center;color:#6b7280;">ยังไม่มีข้อมูลการขาย</td></tr>';
+      : '<tr><td colspan="3" style="text-align:center;color:#6b7280;">ຍັງບໍ່ມີຂໍ້ມູນການຂາຍ</td></tr>';
 
     // Recent orders
     const ordBody = document.getElementById('dash-recent-orders-body');
@@ -228,38 +240,67 @@ async function loadDashboard() {
           <td><strong>${formatLak(o.total_amount)}</strong></td>
           <td><span class="status-pill st-${o.status}">${o.status}</span></td>
           <td>${o.tracking_number || '-'}</td>
-          <td><button class="btn-sm" onclick="openOrderModal(${o.id})">จัดการ</button></td>
+          <td><button type="button" class="btn-sm" data-action="open-order" data-id="${o.id}">ຈັດການ</button></td>
         </tr>`
           )
           .join('')
-      : '<tr><td colspan="7" style="text-align:center;color:#6b7280;">ยังไม่มีออเดอร์</td></tr>';
+      : '<tr><td colspan="7" style="text-align:center;color:#6b7280;">ຍັງບໍ່ມີອໍເດີ</td></tr>';
   } catch (err) {
-    showToast('โหลด Dashboard ไม่สำเร็จ: ' + err.message);
+    showToast('ໂຫຼດ Dashboard ບໍ່ສຳເລັດ: ' + err.message);
   }
 }
 
-window.quickRestock = async function (productId, currentStock) {
-  const addStr = prompt(`สต็อกปัจจุบัน: ${currentStock} ชิ้น\nต้องการเติมสต็อกเพิ่มกี่ชิ้น?`, '20');
-  if (!addStr) return;
-  const addQty = parseInt(addStr, 10);
-  if (isNaN(addQty) || addQty <= 0) return;
+const restockModal = document.getElementById('restock-modal');
+const restockForm = document.getElementById('restock-form');
+
+function escapeAttr(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;');
+}
+
+function openRestockModal(productId, currentStock, productName) {
+  document.getElementById('restock-prod-id').value = productId;
+  document.getElementById('restock-current-stock').value = currentStock;
+  document.getElementById('restock-prod-info').innerText =
+    `ສິນຄ້າ: ${productName} (ຄົງເຫຼືອປັດຈຸບັນ ${currentStock} ຊິ້ນ)`;
+  document.getElementById('restock-add-qty').value = 20;
+  document.getElementById('restock-error').classList.add('hidden');
+  restockModal.classList.remove('hidden');
+}
+
+document.getElementById('close-restock-modal').onclick = () => restockModal.classList.add('hidden');
+document.getElementById('cancel-restock-modal').onclick = () => restockModal.classList.add('hidden');
+
+restockForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const productId = Number(document.getElementById('restock-prod-id').value);
+  const currentStock = Number(document.getElementById('restock-current-stock').value);
+  const addQty = parseInt(document.getElementById('restock-add-qty').value, 10);
+  const errBox = document.getElementById('restock-error');
+
+  if (isNaN(addQty) || addQty <= 0) {
+    errBox.innerText = '⚠️ ກະລຸນາລະບຸຈຳນວນຫຼາຍກວ່າ 0';
+    errBox.classList.remove('hidden');
+    return;
+  }
 
   try {
     await apiFetch(`/api/products/${productId}`, {
       method: 'PUT',
       body: JSON.stringify({ stock: currentStock + addQty })
     });
-    showToast(`เติมสต็อก +${addQty} ชิ้นเรียบร้อย`);
-    loadDashboard();
+    restockModal.classList.add('hidden');
+    showToast(`ເຕີມສະຕັອກ +${addQty} ຊິ້ນຮຽບຮ້ອຍແລ້ວ`);
+    await switchTab(currentTab);
   } catch (err) {
-    showToast('เกิดข้อผิดพลาด: ' + err.message);
+    errBox.innerText = '⚠️ ' + err.message;
+    errBox.classList.remove('hidden');
   }
-};
+});
 
 function paymentLabel(method) {
-  if (method === 'cod') return '💵 ปลายทาง';
-  if (method === 'deposit20') return '💳 มัดจำ 20%';
-  return '📱 โอนเต็ม 100%';
+  if (method === 'cod') return '💵 ປາຍທາງ';
+  if (method === 'deposit20') return '💳 ມັດຈຳ 20%';
+  return '📱 ໂອນເຕັມ 100%';
 }
 
 // =====================================================================
@@ -283,18 +324,18 @@ async function loadOrders() {
         <tr>
           <td><strong>${o.order_ref}</strong><br><small style="color:#6b7280;">${new Date(o.created_at).toLocaleString()}</small></td>
           <td><strong>${o.customer_name}</strong><br><small>${o.customer_phone}</small></td>
-          <td>${o.delivery_zone === 'vientiane' ? '📍 เวียงจันทน์' : '🚚 ต่างจังหวัด'}<br><small style="color:#6b7280;">${o.shipping_company || o.delivery_address.slice(0, 32)}</small></td>
-          <td>${paymentLabel(o.payment_method)}${o.slip_image ? '<br><small style="color:#059669;">📎 มีสลิป</small>' : ''}</td>
+          <td>${o.delivery_zone === 'vientiane' ? '📍 ວຽງຈັນ' : '🚚 ຕ່າງແຂວງ'}<br><small style="color:#6b7280;">${o.shipping_company || o.delivery_address.slice(0, 32)}</small></td>
+          <td>${paymentLabel(o.payment_method)}${o.slip_image ? '<br><small style="color:#059669;">📎 ມີສະລິບ</small>' : ''}</td>
           <td><strong>${formatLak(o.total_amount)}</strong></td>
           <td><span class="status-pill st-${o.status}">${o.status}</span></td>
           <td>${o.tracking_number || '-'}</td>
-          <td><button class="btn-sm" onclick="openOrderModal(${o.id})">ดู / อัปเดต</button></td>
+          <td><button type="button" class="btn-sm" data-action="open-order" data-id="${o.id}">ເບິ່ງ / ອັບເດດ</button></td>
         </tr>`
           )
           .join('')
-      : '<tr><td colspan="8" style="text-align:center;color:#6b7280;">ไม่พบออเดอร์ที่ค้นหา</td></tr>';
+      : '<tr><td colspan="8" style="text-align:center;color:#6b7280;">ບໍ່ພົບອໍເດີທີ່ຄົ້ນຫາ</td></tr>';
   } catch (err) {
-    showToast('โหลดออเดอร์ไม่สำเร็จ: ' + err.message);
+    showToast('ໂຫຼດອໍເດີບໍ່ສຳເລັດ: ' + err.message);
   }
 }
 
@@ -306,7 +347,7 @@ const orderModal = document.getElementById('order-modal');
 window.openOrderModal = async function (orderId) {
   try {
     const { order } = await apiFetch(`/api/orders/${orderId}`);
-    document.getElementById('ord-modal-title').innerText = `รายละเอียดออเดอร์ ${order.order_ref}`;
+    document.getElementById('ord-modal-title').innerText = `ລາຍລະອຽດອໍເດີ ${order.order_ref}`;
     document.getElementById('ord-id').value = order.id;
     document.getElementById('ord-status').value = order.status;
     document.getElementById('ord-tracking').value = order.tracking_number || '';
@@ -315,14 +356,14 @@ window.openOrderModal = async function (orderId) {
 
     const mapLink =
       order.delivery_lat && order.delivery_lng
-        ? ` · <a href="https://www.google.com/maps?q=${order.delivery_lat},${order.delivery_lng}" target="_blank" style="color:#e11d48;font-weight:600;">เปิดพิกัด Google Maps</a>`
+        ? ` · <a href="https://www.google.com/maps?q=${order.delivery_lat},${order.delivery_lng}" target="_blank" style="color:#e11d48;font-weight:600;">ເປີດພິກັດ Google Maps</a>`
         : '';
 
     document.getElementById('ord-modal-meta').innerHTML = `
-      <div><strong>ลูกค้า:</strong> ${order.customer_name} (${order.customer_phone})</div>
-      <div><strong>ที่อยู่จัดส่ง:</strong> ${order.delivery_address}${mapLink}</div>
-      ${order.shipping_company ? `<div><strong>ขนส่ง:</strong> ${order.shipping_company}</div>` : ''}
-      <div><strong>วิธีชำระเงิน:</strong> ${paymentLabel(order.payment_method)} · <strong>ยอดรวม:</strong> ${formatLak(order.total_amount)} (ยอดโอน/มัดจำ: ${formatLak(order.paid_amount)})</div>
+      <div><strong>ລູກຄ້າ:</strong> ${order.customer_name} (${order.customer_phone})</div>
+      <div><strong>ທີ່ຢູ່ຈັດສົ່ງ:</strong> ${order.delivery_address}${mapLink}</div>
+      ${order.shipping_company ? `<div><strong>ຂົນສົ່ງ:</strong> ${order.shipping_company}</div>` : ''}
+      <div><strong>ວິທີຊຳລະເງິນ:</strong> ${paymentLabel(order.payment_method)} · <strong>ຍອດລວມ:</strong> ${formatLak(order.total_amount)} (ຍອດໂອນ/ມັດຈຳ: ${formatLak(order.paid_amount)})</div>
     `;
 
     document.getElementById('ord-modal-items').innerHTML = (order.items || [])
@@ -338,16 +379,16 @@ window.openOrderModal = async function (orderId) {
     renderSlipPreview(order.slip_image);
     orderModal.classList.remove('hidden');
   } catch (err) {
-    showToast('เปิดรายละเอียดออเดอร์ไม่สำเร็จ: ' + err.message);
+    showToast('ເປີດລາຍລະອຽດອໍເດີບໍ່ສຳເລັດ: ' + err.message);
   }
 };
 
 function renderSlipPreview(slipUrl) {
   const box = document.getElementById('ord-slip-preview');
   if (slipUrl) {
-    box.innerHTML = `<a href="${slipUrl}" target="_blank"><img src="${slipUrl}" alt="สลิปโอนเงิน" class="slip-img"></a>`;
+    box.innerHTML = `<a href="${slipUrl}" target="_blank"><img src="${slipUrl}" alt="ສະລິບໂອນເງິນ" class="slip-img"></a>`;
   } else {
-    box.innerHTML = '<small style="color:#6b7280;">ยังไม่มีรูปสลิปโอนเงิน</small>';
+    box.innerHTML = '<small style="color:#6b7280;">ຍັງບໍ່ມີຮູບສະລິບໂອນເງິນ</small>';
   }
 }
 
@@ -355,7 +396,7 @@ document.getElementById('btn-upload-slip').onclick = async function () {
   const orderId = document.getElementById('ord-id').value;
   const fileInput = document.getElementById('ord-slip-file');
   if (!fileInput.files.length) {
-    showToast('กรุณาเลือกไฟล์รูปสลิปก่อน');
+    showToast('ກະລຸນາເລືອກໄຟລ໌ຮູບສະລິບກ່ອນ');
     return;
   }
   const fd = new FormData();
@@ -364,10 +405,10 @@ document.getElementById('btn-upload-slip').onclick = async function () {
     const data = await apiFetch(`/api/orders/${orderId}/slip`, { method: 'POST', body: fd });
     renderSlipPreview(data.slip_image);
     fileInput.value = '';
-    showToast('อัปโหลดสลิปเรียบร้อยแล้ว');
+    showToast('ອັບໂຫຼດສະລິບຮຽບຮ້ອຍແລ້ວ');
     if (currentTab === 'orders') loadOrders();
   } catch (err) {
-    showToast('อัปโหลดสลิปไม่สำเร็จ: ' + err.message);
+    showToast('ອັບໂຫຼດສະລິບບໍ່ສຳເລັດ: ' + err.message);
   }
 };
 
@@ -386,7 +427,7 @@ document.getElementById('order-status-form').addEventListener('submit', async e 
       body: JSON.stringify(payload)
     });
     orderModal.classList.add('hidden');
-    showToast('อัปเดตสถานะออเดอร์เรียบร้อยแล้ว');
+    showToast('ອັບເດດສະຖານະອໍເດີຮຽບຮ້ອຍແລ້ວ');
     switchTab(currentTab);
   } catch (err) {
     const errBox = document.getElementById('ord-form-error');
@@ -425,17 +466,18 @@ async function loadProducts() {
           <td><strong>${p.name}</strong><br><small style="color:#6b7280;">${p.brand || '-'} · ${p.size || '-'}</small></td>
           <td>${p.category}</td>
           <td><strong>${formatLak(p.price)}</strong></td>
-          <td><span class="stock-badge ${stockCls}">${p.stock} ชิ้น</span></td>
+          <td><span class="stock-badge ${stockCls}">${p.stock} ຊິ້ນ</span></td>
           <td style="white-space:nowrap;">
-            <button class="btn-sm" onclick="openEditProduct(${p.id})">แก้ไข</button>
-            <button class="btn-sm danger" onclick="deleteProduct(${p.id}, '${p.name.replace(/'/g, "\\'")}')">ลบ</button>
+            <button type="button" class="btn-sm" data-action="restock" data-id="${p.id}" data-stock="${p.stock}" data-name="${escapeAttr(p.name)}">+ ສະຕັອກ</button>
+            <button type="button" class="btn-sm" data-action="edit-product" data-id="${p.id}">ແກ້ໄຂ</button>
+            <button type="button" class="btn-sm danger" data-action="delete-product" data-id="${p.id}" data-name="${escapeAttr(p.name)}">ລຶບ</button>
           </td>
         </tr>`;
           })
           .join('')
-      : '<tr><td colspan="6" style="text-align:center;color:#6b7280;">ไม่พบสินค้าที่ค้นหา</td></tr>';
+      : '<tr><td colspan="6" style="text-align:center;color:#6b7280;">ບໍ່ພົບສິນຄ້າທີ່ຄົ້ນຫາ</td></tr>';
   } catch (err) {
-    showToast('โหลดสินค้าไม่สำเร็จ: ' + err.message);
+    showToast('ໂຫຼດສິນຄ້າບໍ່ສຳເລັດ: ' + err.message);
   }
 }
 
@@ -447,7 +489,7 @@ const productModal = document.getElementById('product-modal');
 const productForm = document.getElementById('product-form');
 
 document.getElementById('btn-add-product').onclick = () => {
-  document.getElementById('prod-modal-title').innerText = '➕ เพิ่มสินค้าใหม่';
+  document.getElementById('prod-modal-title').innerText = '➕ ເພີ່ມສິນຄ້າໃໝ່';
   productForm.reset();
   document.getElementById('prod-id').value = '';
   document.getElementById('prod-form-error').classList.add('hidden');
@@ -457,7 +499,7 @@ document.getElementById('btn-add-product').onclick = () => {
 window.openEditProduct = function (id) {
   const p = cachedProducts.find(item => item.id === id);
   if (!p) return;
-  document.getElementById('prod-modal-title').innerText = '✏️ แก้ไขสินค้า #' + p.id;
+  document.getElementById('prod-modal-title').innerText = '✏️ ແກ້ໄຂສິນຄ້າ #' + p.id;
   document.getElementById('prod-id').value = p.id;
   document.getElementById('prod-name').value = p.name;
   document.getElementById('prod-category').value = p.category;
@@ -493,10 +535,10 @@ productForm.addEventListener('submit', async e => {
   try {
     if (id) {
       await apiFetch(`/api/products/${id}`, { method: 'PUT', body: fd });
-      showToast('บันทึกการแก้ไขสินค้าแล้ว');
+      showToast('ບັນທຶກການແກ້ໄຂສິນຄ້າແລ້ວ');
     } else {
       await apiFetch('/api/products', { method: 'POST', body: fd });
-      showToast('เพิ่มสินค้าใหม่เรียบร้อยแล้ว');
+      showToast('ເພີ່ມສິນຄ້າໃໝ່ຮຽບຮ້ອຍແລ້ວ');
     }
     productModal.classList.add('hidden');
     loadProducts();
@@ -508,13 +550,13 @@ productForm.addEventListener('submit', async e => {
 });
 
 window.deleteProduct = async function (id, name) {
-  if (!confirm(`ยืนยันการลบสินค้า "${name}" หรือไม่?`)) return;
+  if (!confirm(`ຢືນຢັນການລຶບສິນຄ້າ "${name}" ຫຼື ບໍ່?`)) return;
   try {
     await apiFetch(`/api/products/${id}`, { method: 'DELETE' });
-    showToast('ลบสินค้าเรียบร้อยแล้ว');
+    showToast('ລຶບສິນຄ້າຮຽບຮ້ອຍແລ້ວ');
     loadProducts();
   } catch (err) {
-    showToast('ลบสินค้าไม่สำเร็จ: ' + err.message);
+    showToast('ລຶບສິນຄ້າບໍ່ສຳເລັດ: ' + err.message);
   }
 };
 
@@ -549,14 +591,32 @@ async function loadAuditLogs() {
         </tr>`;
           })
           .join('')
-      : '<tr><td colspan="6" style="text-align:center;color:#6b7280;">ยังไม่มีบันทึกความปลอดภัย</td></tr>';
+      : '<tr><td colspan="6" style="text-align:center;color:#6b7280;">ຍັງບໍ່ມີບັນທຶກຄວາມປອດໄພ</td></tr>';
   } catch (err) {
-    showToast('โหลด Audit Logs ไม่สำเร็จ: ' + err.message);
+    showToast('ໂຫຼດບັນທຶກຄວາມປອດໄພບໍ່ສຳເລັດ: ' + err.message);
   }
 }
 
 document.getElementById('audit-severity-filter').addEventListener('change', loadAuditLogs);
 document.getElementById('audit-event-filter').addEventListener('change', loadAuditLogs);
+
+// Event delegation ສຳລັບປຸ່ມທັງໝົດໃນຕາຕະລາງ Admin (ບໍ່ໃຊ້ inline onclick ເພື່ອຄວາມປອດໄພສູງສຸດ)
+document.getElementById('admin-app').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const id = Number(btn.dataset.id);
+
+  if (action === 'restock') {
+    openRestockModal(id, Number(btn.dataset.stock), btn.dataset.name);
+  } else if (action === 'open-order') {
+    openOrderModal(id);
+  } else if (action === 'edit-product') {
+    openEditProduct(id);
+  } else if (action === 'delete-product') {
+    deleteProduct(id, btn.dataset.name);
+  }
+});
 
 // Auto-restore session via HttpOnly Refresh Cookie on page load
 (async function bootstrap() {

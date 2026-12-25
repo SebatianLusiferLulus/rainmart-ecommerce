@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAIN MART - Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ໜ້າ Login -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">RAIN<span>MART</span></div>
+      <p class="login-sub">ລະບົບຈັດການຮ້ານຄ້າຫຼັງບ້ານ (Admin Dashboard)</p>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">ອີເມວຜູ້ດູແລລະບົບ</label>
+          <input type="email" id="login-email" value="admin@rainmart.la" required>
+        </div>
+        <div class="field">
+          <label for="login-password">ລະຫັດຜ່ານ</label>
+          <input type="password" id="login-password" value="Admin@1234!" required>
+        </div>
+        <div class="form-msg error hidden" id="login-error"></div>
+        <button type="submit" class="btn-primary full" id="btn-login">ເຂົ້າສູ່ລະບົບ Admin</button>
+      </form>
+
+      <div class="login-hint">
+        <small>ບັນຊີເລີ່ມຕົ້ນ: <code>admin@rainmart.la</code> / <code>Admin@1234!</code></small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ໜ້າ Admin Dashboard -->
+  <div class="admin-app hidden" id="admin-app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">RAIN<span>MART</span></div>
+        <small>Admin Dashboard</small>
+      </div>
+
+      <nav class="side-nav">
+        <button type="button" class="nav-item active" id="nav-dashboard">📊 ພາບລວມຮ້ານຄ້າ</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="admin-user-box">
+          <strong id="admin-name">Admin</strong>
+          <small id="admin-email">admin@rainmart.la</small>
+        </div>
+        <button type="button" class="side-logout" id="btn-logout">🚪 ອອກຈາກລະບົບ</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menu-toggle">☰</button>
+          <h1>ພາບລວມຮ້ານຄ້າ (Admin Dashboard)</h1>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-outline" id="btn-refresh">🔄 ຣີເຟຣຊຂໍ້ມູນ</button>
+        </div>
+      </header>
+
+      <section class="tab-panel" id="tab-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">💰 ຍອດຂາຍລວມທັງໝົດ</div>
+            <div class="kpi-value" id="kpi-total-sales">0 ກີບ</div>
+            <small class="kpi-sub" id="kpi-confirmed-sales">ຢືນຢັນຊຳລະແລ້ວ: 0 ກີບ</small>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">🧾 ຈຳນວນອໍເດີທັງໝົດ</div>
+            <div class="kpi-value" id="kpi-total-orders">0</div>
+            <small class="kpi-sub" id="kpi-order-breakdown">ລໍຖ້າກວດ: 0 · ກຳລັງສົ່ງ: 0</small>
+          </div>
+          <div class="kpi-card warn">
+            <div class="kpi-label">⚠️ ສິນຄ້າສະຕັອກໃກ້ໝົດ (≤ 10)</div>
+            <div class="kpi-value" id="kpi-low-stock">0</div>
+            <small class="kpi-sub" id="kpi-out-stock">ໝົດສະຕັອກແລ້ວ: 0 ລາຍການ</small>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">📦 ສິນຄ້າທັງໝົດໃນລະບົບ</div>
+            <div class="kpi-value" id="kpi-total-products">0</div>
+            <small class="kpi-sub" id="kpi-total-users">ສະມາຊິກຜູ້ໃຊ້: 0 ຄົນ</small>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>⚠️ ລາຍການສິນຄ້າສະຕັອກໃກ້ໝົດ</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ສິນຄ້າ</th>
+                    <th>ລາຄາ</th>
+                    <th>ຄົງເຫຼືອ</th>
+                    <th>ຈັດການ</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-low-stock-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>🔥 ສິນຄ້າຂາຍດີ Top 5</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ສິນຄ້າ</th>
+                    <th>ຂາຍແລ້ວ</th>
+                    <th>ຍອດຂາຍ</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-top-products-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top: 18px;">
+          <div class="panel-head">
+            <h3>🧾 ອໍເດີຫຼ້າສຸດ</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ລະຫັດອໍເດີ</th>
+                  <th>ລູກຄ້າ</th>
+                  <th>ຊຳລະເງິນ</th>
+                  <th>ຍອດລວມ</th>
+                  <th>ສະຖານະ</th>
+                  <th>ເລກພັດສະດຸ</th>
+                </tr>
+              </thead>
+              <tbody id="dash-recent-orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Quick Restock Modal -->
+  <div class="modal-backdrop hidden" id="restock-modal">
+    <div class="modal-dialog" style="max-width: 400px;">
+      <button type="button" class="modal-x" id="close-restock-modal">✕</button>
+      <h3>📦 ເຕີມສະຕັອກສິນຄ້າດ່ວນ</h3>
+      <form id="restock-form">
+        <input type="hidden" id="restock-prod-id">
+        <input type="hidden" id="restock-current-stock">
+        <p id="restock-prod-info" style="font-size:13px;color:#4b5563;margin-bottom:12px;"></p>
+        <div class="field">
+          <label for="restock-add-qty">ຈຳນວນທີ່ຕ້ອງການເຕີມເພີ່ມ (ຊິ້ນ) *</label>
+          <input type="number" id="restock-add-qty" min="1" max="100000" value="20" required>
+        </div>
+        <div class="form-msg error hidden" id="restock-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-restock-modal">ຍົກເລີກ</button>
+          <button type="submit" class="btn-primary">✅ ຢືນຢັນເຕີມສະຕັອກ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

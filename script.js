@@ -2,7 +2,7 @@
 const products = [
   {
     "id": 1,
-    "name": "มันฝรั่งแผ่นทอดกรอบ รสซาวครีมและหัวหอม",
+    "name": "ມັນຝຣັ່ງແຜ່ນທອດກອບ ລົດຊາວຄຣີມ ແລະ ຫົວຜັກບົ່ວ",
     "category": "snacks",
     "brand": "Pringles",
     "size": "42 g",
@@ -12,7 +12,7 @@ const products = [
   },
   {
     "id": 2,
-    "name": "ชีโตส รสอเมริกันชีส",
+    "name": "ຊີໂຕສ ລົດອາເມລິກັນຊີສ",
     "category": "snacks",
     "brand": "Cheetos",
     "size": "64 g",
@@ -25,14 +25,14 @@ const products = [
     "name": "Lay's Rock Potato Chips Larb Tod Flavor",
     "category": "snacks",
     "brand": "Lay's",
-    "size": "1 ชิ้น",
+    "size": "1 ຊິ້ນ",
     "price": 19500,
     "img": "convenience_store_dataset/images/003_lay_s_lay_s_rock_potato_chip.jpg",
     "featured": null
   },
   {
     "id": 4,
-    "name": "เลย์ รสกระเพรา อบ",
+    "name": "ເລ ລົດກະເພົາອົບ",
     "category": "snacks",
     "brand": "Lay's",
     "size": "44 g",
@@ -42,7 +42,7 @@ const products = [
   },
   {
     "id": 5,
-    "name": "ปลาเส้นปรุงรส",
+    "name": "ປາເສັ້ນປຸງລົດ",
     "category": "snacks",
     "brand": "TARO",
     "size": "38g",
@@ -52,7 +52,7 @@ const products = [
   },
   {
     "id": 6,
-    "name": "ช็อกโกแลตลาวาเค้ก",
+    "name": "ເຄັກຊັອກໂກແລັດລາວາ",
     "category": "snacks",
     "brand": "7-11",
     "size": "75 g",
@@ -72,7 +72,7 @@ const products = [
   },
   {
     "id": 8,
-    "name": "พายไส้สับปะรด",
+    "name": "ພາຍໄສ້ໝາກນັດ",
     "category": "snacks",
     "brand": "EZY BAKE",
     "size": "85 g",
@@ -85,14 +85,14 @@ const products = [
     "name": "Grilled Salmon w Salt Onigiri",
     "category": "snacks",
     "brand": "Ezygo",
-    "size": "1 ชิ้น",
+    "size": "1 ຊິ້ນ",
     "price": 23000,
     "img": "convenience_store_dataset/images/009_ezygo_grilled_salmon_w_salt.jpg",
     "featured": null
   },
   {
     "id": 10,
-    "name": "ริโคลา ออริจินอล",
+    "name": "ຣິໂຄລາ ອໍຣິຈິນອລ",
     "category": "snacks",
     "brand": "Ricola",
     "size": "175 g",
@@ -102,7 +102,7 @@ const products = [
   },
   {
     "id": 11,
-    "name": "โปเตโต้ คริปส์ ชีสซี่ ชีส พริงเกิลส์",
+    "name": "ພຣິງເກິລສ ໂປເຕໂຕ້ ຄຣິບສ ລົດຊີສຊີ່",
     "category": "snacks",
     "brand": "Pringles",
     "size": "134 g",
@@ -112,7 +112,7 @@ const products = [
   },
   {
     "id": 12,
-    "name": "อีซี่เทส แซนวิชครัวซองค์ ใส้กรอกชีส",
+    "name": "ອີຊີ້ເທສ ແຊນວິດຄົວຊອງ ໄສ້ກອກຊີສ",
     "category": "snacks",
     "brand": "EZY TASTE",
     "size": "109 g",
@@ -122,7 +122,7 @@ const products = [
   },
   {
     "id": 13,
-    "name": "บัตเตอร์คุกกี้ สูตรเดนมาร์ค",
+    "name": "ບັດເຕີຄຸກກີ້ ສູດເດນມາກ",
     "category": "snacks",
     "brand": "imperial",
     "size": "500 g",
@@ -142,7 +142,7 @@ const products = [
   },
   {
     "id": 15,
-    "name": "ถั่วลิสงอบเกลือ",
+    "name": "ຖົ່ວດິນອົບເກືອ",
     "category": "snacks",
     "brand": "Tong Garden",
     "size": "80 g",
@@ -152,17 +152,17 @@ const products = [
   },
   {
     "id": 16,
-    "name": "เปี๊ยะไส้เค็ม",
+    "name": "ເຂົ້າໜົມເປຍໄສ້ເຄັມ",
     "category": "snacks",
-    "brand": "ทั่วไป",
-    "size": "1 ชิ้น",
+    "brand": "ທົ່ວໄປ",
+    "size": "1 ຊິ້ນ",
     "price": 13000,
     "img": "convenience_store_dataset/images/016_item.jpg",
     "featured": null
   },
   {
     "id": 17,
-    "name": "ลูกอมคูลลิ่งพีช",
+    "name": "ເຂົ້າໜົມອົມ ຄູລລິ່ງພີຊ",
     "category": "snacks",
     "brand": "Playmore",
     "size": "22 g",
@@ -172,7 +172,7 @@ const products = [
   },
   {
     "id": 18,
-    "name": "พริงเกิลส์ รสซาวครีมและหัวหอม",
+    "name": "ພຣິງເກິລສ ລົດຊາວຄຣີມ ແລະ ຫົວຜັກບົ່ວ",
     "category": "snacks",
     "brand": "Pringles",
     "size": "107 g",
@@ -182,7 +182,7 @@ const products = [
   },
   {
     "id": 19,
-    "name": "ขนมธัญอบกรอบ รสออริจินัล ต้นตำหรับ - 56 g",
+    "name": "ເຂົ້າໜົມທັນຍະພືດອົບກອບ ລົດຕົ້ນຕຳລັບ - 56 g",
     "category": "snacks",
     "brand": "Sunbites",
     "size": "56 g",
@@ -192,7 +192,7 @@ const products = [
   },
   {
     "id": 20,
-    "name": "ปลาสวรรค์ไลท์ รสออริจินอล",
+    "name": "ປາສະຫວັນໄລທ໌ ລົດອໍຣິຈິນອລ",
     "category": "snacks",
     "brand": "Taro",
     "size": "22 g",
@@ -202,7 +202,7 @@ const products = [
   },
   {
     "id": 21,
-    "name": "โกโก้ครั้นช์บาร์",
+    "name": "ໂກໂກ້ຄຣັນຊ໌ບາ",
     "category": "snacks",
     "brand": "Nestlé",
     "size": "25g",
@@ -212,7 +212,7 @@ const products = [
   },
   {
     "id": 22,
-    "name": "คุกกี้อาร์เซนอล",
+    "name": "ຄຸກກີ້ອາເຊນອລ",
     "category": "snacks",
     "brand": "Arsenal",
     "size": "180 g",
@@ -222,7 +222,7 @@ const products = [
   },
   {
     "id": 23,
-    "name": "เทรลมิกซ์ กราโนล่า (ธัญพืชอบกรอบ) เดลลี่ มี",
+    "name": "ເທຣລມິກສ ກຣາໂນລ່າ (ທັນຍະພືດອົບກອບ) ເດລລີ່ ມີ",
     "category": "snacks",
     "brand": "DAILY ME",
     "size": "250 g",
@@ -232,7 +232,7 @@ const products = [
   },
   {
     "id": 24,
-    "name": "คิทแคทพิ้งก์ไอศกรีม สตอเบอร์รี่ชีสเค้ก",
+    "name": "ຄິດແຄັດພິ້ງ ໄອສະກຣີມ ສະຕໍເບີຣີ່ຊີສເຄັກ",
     "category": "snacks",
     "brand": "KitKat",
     "size": "64 g",
@@ -242,7 +242,7 @@ const products = [
   },
   {
     "id": 25,
-    "name": "ข้าวตังหน้าหมูหยองพริกเผา",
+    "name": "ເຂົ້າຕັງໜ້າໝູຝອຍພິກເຜົາ",
     "category": "snacks",
     "brand": "Chao sua",
     "size": "100 g",
@@ -282,7 +282,7 @@ const products = [
   },
   {
     "id": 29,
-    "name": "ซันชายน์แดรี่ สูตรโปรตีนสูง ช็อกโกแลต",
+    "name": "ຊັນຊາຍນ໌ແດຣີ່ ສູດໂປຣຕີນສູງ ຊັອກໂກແລັດ",
     "category": "beverages",
     "brand": "Sunshine Dairy",
     "size": "340 mL",
@@ -292,17 +292,17 @@ const products = [
   },
   {
     "id": 30,
-    "name": "น้ำดื่มตราคริสตัล600มล",
+    "name": "ນ້ຳດື່ມກາຄຣິສຕັລ 600ml",
     "category": "beverages",
     "brand": "Crystal",
-    "size": "ุ600ml",
+    "size": "600ml",
     "price": 23000,
     "img": "convenience_store_dataset/images/030_crystal_eau.jpg",
     "featured": null
   },
   {
     "id": 31,
-    "name": "Hooray protein shake รสช็อกโกแลต",
+    "name": "Hooray Protein Shake ລົດຊັອກໂກແລັດ",
     "category": "beverages",
     "brand": "HooRay!",
     "size": "340 ml",
@@ -322,7 +322,7 @@ const products = [
   },
   {
     "id": 33,
-    "name": "น้ำมะพร้าว",
+    "name": "ນ້ຳໝາກພ້າວ",
     "category": "beverages",
     "brand": "Cocomax",
     "size": "350 ml",
@@ -332,7 +332,7 @@ const products = [
   },
   {
     "id": 34,
-    "name": "แลคตาซอยสูตรไม่เติมน้ำตาลทราย",
+    "name": "ແລັກຕາຊອຍ ສູດບໍ່ເຕີມນ້ຳຕານ",
     "category": "beverages",
     "brand": "lactasoy",
     "size": "300 ml",
@@ -342,7 +342,7 @@ const products = [
   },
   {
     "id": 35,
-    "name": "โทฟุซัง สูตรโปรตีนสูง รสช็อกโกแลต",
+    "name": "ໂທຟຸຊັງ ສູດໂປຣຕີນສູງ ລົດຊັອກໂກແລັດ",
     "category": "beverages",
     "brand": "Tofusan",
     "size": "350 ml",
@@ -352,7 +352,7 @@ const products = [
   },
   {
     "id": 36,
-    "name": "น้ำผักผลไม้รวมผสมผักใบเขียว 40%",
+    "name": "ນ້ຳຜັກໝາກໄມ້ລວມ ປະສົມຜັກໃບຂຽວ 40%",
     "category": "beverages",
     "brand": "Unif",
     "size": "250 ml",
@@ -362,7 +362,7 @@ const products = [
   },
   {
     "id": 37,
-    "name": "โทฟุซัง สูตรโปรตีนสูง รสงาดำ",
+    "name": "ໂທຟຸຊັງ ສູດໂປຣຕີນສູງ ລົດງາດຳ",
     "category": "beverages",
     "brand": "TOFUSAN",
     "size": "350 mL",
@@ -372,7 +372,7 @@ const products = [
   },
   {
     "id": 38,
-    "name": "น้ำดื่มสิงห์",
+    "name": "ນ້ຳດື່ມສິງ",
     "category": "beverages",
     "brand": "NSF",
     "size": "600 ml",
@@ -382,7 +382,7 @@ const products = [
   },
   {
     "id": 39,
-    "name": "นมอัลมอนด์",
+    "name": "ນົມອັລມອນດ໌",
     "category": "beverages",
     "brand": "137 Degrees",
     "size": "1L",
@@ -392,7 +392,7 @@ const products = [
   },
   {
     "id": 40,
-    "name": "ดีน่าแบล็ค",
+    "name": "ດີນ່າແບລັກ",
     "category": "beverages",
     "brand": "Dutch Mill",
     "size": "230 ml",
@@ -405,14 +405,14 @@ const products = [
     "name": "Agua",
     "category": "beverages",
     "brand": "Nestlé",
-    "size": "1 ชิ้น",
+    "size": "1 ຊິ້ນ",
     "price": 10000,
     "img": "convenience_store_dataset/images/041_nestl_agua.jpg",
     "featured": null
   },
   {
     "id": 42,
-    "name": "นมเปรี้ยว บีทาเก้นไลท์",
+    "name": "ນົມສົ້ມ ບີທາເກັ້ນໄລທ໌",
     "category": "beverages",
     "brand": "betagen",
     "size": "300 ml",
@@ -422,7 +422,7 @@ const products = [
   },
   {
     "id": 43,
-    "name": "ไมโล พร้อมดื่ม",
+    "name": "ໄມໂລ ພ້ອມດື່ມ",
     "category": "beverages",
     "brand": "Milo",
     "size": "165 ml",
@@ -432,7 +432,7 @@ const products = [
   },
   {
     "id": 44,
-    "name": "เบอร์ดี้ โรบัสต้า ซีโร่",
+    "name": "ເບີດີ້ ໂຣບັສຕ້າ ຊີໂຣ່",
     "category": "beverages",
     "brand": "Ajinomoto",
     "size": "180 ml",
@@ -442,7 +442,7 @@ const products = [
   },
   {
     "id": 45,
-    "name": "เนสวีต้าสูตรดั้งเดิม",
+    "name": "ເນສວີຕ້າ ສູດດັ້ງເດີມ",
     "category": "beverages",
     "brand": "Nestlé",
     "size": "25 g",
@@ -452,7 +452,7 @@ const products = [
   },
   {
     "id": 46,
-    "name": "โอ๊ตไซด์ น้ำนมข้าวโอ๊ต รสจืด",
+    "name": "ໂອ໊ດໄຊດ໌ ນ້ຳນົມເຂົ້າໂອ໊ດ ລົດຈືດ",
     "category": "beverages",
     "brand": "OATSIDE",
     "size": "1000 ml",
@@ -462,7 +462,7 @@ const products = [
   },
   {
     "id": 47,
-    "name": "ชาไทยพร้อมดื่ม",
+    "name": "ຊາໄທພ້ອມດື່ມ",
     "category": "beverages",
     "brand": "Tiger",
     "size": "250 ml",
@@ -485,14 +485,14 @@ const products = [
     "name": "Soda water",
     "category": "beverages",
     "brand": "Singha",
-    "size": "1 ชิ้น",
+    "size": "1 ຊິ້ນ",
     "price": 19500,
     "img": "convenience_store_dataset/images/049_singha_soda_water.jpg",
     "featured": null
   },
   {
     "id": 50,
-    "name": "ดีน่าสูตรงาดำสองเท่า",
+    "name": "ດີນ່າ ສູດງາດຳສອງເທົ່າ",
     "category": "beverages",
     "brand": "DNA",
     "size": "180 ml per box",
@@ -522,7 +522,7 @@ const products = [
   },
   {
     "id": 53,
-    "name": "บะหมี่กึ่งสำเร็จรูป รสสไปซี่ชีส - 63 g",
+    "name": "ໝີ່ສຳເລັດຮູບ ລົດສະໄປຊີ່ຊີສ - 63 g",
     "category": "instant_noodles",
     "brand": "MAMA",
     "size": "63g",
@@ -552,9 +552,9 @@ const products = [
   },
   {
     "id": 56,
-    "name": "บะหมี่กึ่งสำเร็จรูป รสหมูสับ",
+    "name": "ໝີ່ສຳເລັດຮູບ ລົດໝູສັບ",
     "category": "instant_noodles",
-    "brand": "มาม่า",
+    "brand": "ມາມ່າ",
     "size": "60 g",
     "price": 4500,
     "img": "convenience_store_dataset/images/056_item.jpg",
@@ -562,7 +562,7 @@ const products = [
   },
   {
     "id": 57,
-    "name": "ไวไวควิกรสต้มโคล้ง",
+    "name": "ໄວໄວຄວິກ ລົດຕົ້ມໂຄ້ງ",
     "category": "instant_noodles",
     "brand": "waiwai",
     "size": "60 g per cup",
@@ -572,7 +572,7 @@ const products = [
   },
   {
     "id": 58,
-    "name": "มาม่า คัพ รสต้มยำกุ้ง",
+    "name": "ມາມ່າ ຄັບ ລົດຕົ້ມຍຳກຸ້ງ",
     "category": "instant_noodles",
     "brand": "MAMA",
     "size": "42 g, 1 cup",
@@ -582,7 +582,7 @@ const products = [
   },
   {
     "id": 59,
-    "name": "บะหมี่กึ่งสำเร็จรูป รสแกงเขียวหวานไก่",
+    "name": "ໝີ່ສຳເລັດຮູບ ລົດແກງຂຽວຫວານໄກ່",
     "category": "instant_noodles",
     "brand": "MAMA",
     "size": "60 g",
@@ -592,7 +592,7 @@ const products = [
   },
   {
     "id": 60,
-    "name": "ไวไวรสต้มยำสูตรดั้งเดิม",
+    "name": "ໄວໄວ ລົດຕົ້ມຍຳສູດດັ້ງເດີມ",
     "category": "instant_noodles",
     "brand": "waiwai",
     "size": "80 g",
@@ -602,7 +602,7 @@ const products = [
   },
   {
     "id": 61,
-    "name": "มาม่าเย็นตาโฟต้มยำหม้อไฟ",
+    "name": "ມາມ່າ ເຢັນຕາໂຟຕົ້ມຍຳໝໍ້ໄຟ",
     "category": "instant_noodles",
     "brand": "MAMA",
     "size": "60 g",
@@ -655,7 +655,7 @@ const products = [
     "name": "Frisk Pust",
     "category": "essentials",
     "brand": "Solidox",
-    "size": "1 ชิ้น",
+    "size": "1 ຊິ້ນ",
     "price": 49000,
     "img": "convenience_store_dataset/images/066_solidox_frisk_pust.jpg",
     "featured": null
@@ -665,7 +665,7 @@ const products = [
     "name": "Colgate Triple Acción Blancura",
     "category": "essentials",
     "brand": "Colgate",
-    "size": "1 ชิ้น",
+    "size": "1 ຊິ້ນ",
     "price": 55000,
     "img": "convenience_store_dataset/images/067_colgate_colgate_triple_acci.jpg",
     "featured": "bestseller"
@@ -855,7 +855,7 @@ const products = [
     "name": "Lego Speed Champions 77255",
     "category": "toys",
     "brand": "LEGO",
-    "size": "1 ชิ้น",
+    "size": "1 ຊິ້ນ",
     "price": 84000,
     "img": "convenience_store_dataset/images/086_lego_lego_speed_champions_77.jpg",
     "featured": "popular"
@@ -875,7 +875,7 @@ const products = [
     "name": "Ice Cream Trip with Bluey",
     "category": "toys",
     "brand": "LEGO",
-    "size": "1 ชิ้น",
+    "size": "1 ຊິ້ນ",
     "price": 123000,
     "img": "convenience_store_dataset/images/088_lego_ice_cream_trip_with_blu.jpg",
     "featured": null
@@ -885,7 +885,7 @@ const products = [
     "name": "Monarchs",
     "category": "toys",
     "brand": "Theory11",
-    "size": "1 ชิ้น",
+    "size": "1 ຊິ້ນ",
     "price": 142500,
     "img": "convenience_store_dataset/images/089_theory11_monarchs.jpg",
     "featured": null
@@ -895,7 +895,7 @@ const products = [
     "name": "Cluedo",
     "category": "toys",
     "brand": "Hasbro European Services",
-    "size": "1 ชิ้น",
+    "size": "1 ຊິ້ນ",
     "price": 162000,
     "img": "convenience_store_dataset/images/090_hasbro_european_services_clu.jpg",
     "featured": null

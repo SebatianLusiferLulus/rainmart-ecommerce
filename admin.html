@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="lo">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RAIN MART - Admin Dashboard</title>
+  <title>RAIN MART - ລະບົບຈັດການຮ້ານ (Admin)</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="admin.css">
 </head>
@@ -13,24 +13,24 @@
   <div class="login-screen" id="login-screen">
     <div class="login-card">
       <div class="login-brand">RAIN<span>MART</span></div>
-      <p class="login-sub">ระบบจัดการร้านค้าหลังบ้าน (Admin Dashboard)</p>
+      <p class="login-sub">ລະບົບຈັດການຮ້ານຄ້າຫຼັງບ້ານ (Admin Dashboard)</p>
 
       <form id="login-form">
         <div class="field">
-          <label for="login-email">อีเมลผู้ดูแลระบบ</label>
+          <label for="login-email">ອີເມວຜູ້ດູແລລະບົບ</label>
           <input type="email" id="login-email" value="admin@rainmart.la" required>
         </div>
         <div class="field">
-          <label for="login-password">รหัสผ่าน</label>
+          <label for="login-password">ລະຫັດຜ່ານ</label>
           <input type="password" id="login-password" value="Admin@1234!" required>
         </div>
         <div class="form-msg error hidden" id="login-error"></div>
-        <button type="submit" class="btn-primary full" id="btn-login">เข้าสู่ระบบ Admin</button>
+        <button type="submit" class="btn-primary full" id="btn-login">ເຂົ້າສູ່ລະບົບ Admin</button>
       </form>
 
       <div class="login-hint">
-        <small>บัญชีทดสอบเริ่มต้น: <code>admin@rainmart.la</code> / <code>Admin@1234!</code></small><br>
-        <a href="/">← กลับไปหน้าร้าน RAIN MART</a>
+        <small>ບັນຊີທົດສອບເລີ່ມຕົ້ນ: <code>admin@rainmart.la</code> / <code>Admin@1234!</code></small><br>
+        <a href="/">← ກັບໄປໜ້າຮ້ານ RAIN MART</a>
       </div>
     </div>
   </div>
@@ -40,14 +40,14 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
         <div class="logo">RAIN<span>MART</span></div>
-        <small>Admin Panel</small>
+        <small>ລະບົບຜູ້ດູແລ (Admin)</small>
       </div>
 
       <nav class="side-nav">
-        <button type="button" class="nav-item active" data-tab="dashboard">📊 ภาพรวมร้านค้า</button>
-        <button type="button" class="nav-item" data-tab="orders">🧾 จัดการออเดอร์ <span class="badge-pill hidden" id="nav-pending-badge">0</span></button>
-        <button type="button" class="nav-item" data-tab="products">📦 จัดการสินค้า & สต็อก</button>
-        <button type="button" class="nav-item" data-tab="security">🛡️ Security Audit Logs</button>
+        <button type="button" class="nav-item active" data-tab="dashboard">📊 ພາບລວມຮ້ານຄ້າ</button>
+        <button type="button" class="nav-item" data-tab="orders">🧾 ຈັດການອໍເດີ <span class="badge-pill hidden" id="nav-pending-badge">0</span></button>
+        <button type="button" class="nav-item" data-tab="products">📦 ຈັດການສິນຄ້າ & ສະຕັອກ</button>
+        <button type="button" class="nav-item" data-tab="security">🛡️ ບັນທຶກຄວາມປອດໄພ</button>
       </nav>
 
       <div class="sidebar-foot">
@@ -55,8 +55,8 @@
           <strong id="admin-name">Admin</strong>
           <small id="admin-email">admin@rainmart.la</small>
         </div>
-        <a href="/" class="side-link" target="_blank">🏪 เปิดหน้าร้าน</a>
-        <button type="button" class="side-logout" id="btn-logout">🚪 ออกจากระบบ</button>
+        <a href="/" class="side-link" target="_blank">🏪 ເປີດໜ້າຮ້ານ</a>
+        <button type="button" class="side-logout" id="btn-logout">🚪 ອອກຈາກລະບົບ</button>
       </div>
     </aside>
 
@@ -64,10 +64,10 @@
       <header class="topbar">
         <div class="topbar-left">
           <button type="button" class="menu-toggle" id="menu-toggle">☰</button>
-          <h1 id="page-title">ภาพรวมร้านค้า (Dashboard)</h1>
+          <h1 id="page-title">ພາບລວມຮ້ານຄ້າ (Dashboard)</h1>
         </div>
         <div class="topbar-right">
-          <button type="button" class="btn-outline" id="btn-refresh">🔄 รีเฟรชข้อมูล</button>
+          <button type="button" class="btn-outline" id="btn-refresh">🔄 ຣີເຟຣຊຂໍ້ມູນ</button>
         </div>
       </header>
 
@@ -75,41 +75,41 @@
       <section class="tab-panel" id="tab-dashboard">
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">💰 ยอดขายรวมทั้งหมด</div>
+            <div class="kpi-label">💰 ຍອດຂາຍລວມທັງໝົດ</div>
             <div class="kpi-value" id="kpi-total-sales">0 ກີບ</div>
-            <small class="kpi-sub" id="kpi-confirmed-sales">ยืนยันชำระแล้ว: 0 ກີບ</small>
+            <small class="kpi-sub" id="kpi-confirmed-sales">ຢືນຢັນຊຳລະແລ້ວ: 0 ກີບ</small>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">🧾 จำนวนออเดอร์ทั้งหมด</div>
+            <div class="kpi-label">🧾 ຈຳນວນອໍເດີທັງໝົດ</div>
             <div class="kpi-value" id="kpi-total-orders">0</div>
-            <small class="kpi-sub" id="kpi-order-breakdown">รอตรวจ: 0 · กำลังส่ง: 0</small>
+            <small class="kpi-sub" id="kpi-order-breakdown">ລໍຖ້າກວດ: 0 · ກຳລັງສົ່ງ: 0</small>
           </div>
           <div class="kpi-card warn">
-            <div class="kpi-label">⚠️ สินค้าสต็อกใกล้หมด (≤ 10)</div>
+            <div class="kpi-label">⚠️ ສິນຄ້າສະຕັອກໃກ້ໝົດ (≤ 10)</div>
             <div class="kpi-value" id="kpi-low-stock">0</div>
-            <small class="kpi-sub" id="kpi-out-stock">หมดสต็อกแล้ว: 0 รายการ</small>
+            <small class="kpi-sub" id="kpi-out-stock">ໝົດສະຕັອກແລ້ວ: 0 ລາຍການ</small>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">📦 สินค้าทั้งหมดในระบบ</div>
+            <div class="kpi-label">📦 ສິນຄ້າທັງໝົດໃນລະບົບ</div>
             <div class="kpi-value" id="kpi-total-products">0</div>
-            <small class="kpi-sub" id="kpi-total-users">สมาชิกผู้ใช้: 0 คน</small>
+            <small class="kpi-sub" id="kpi-total-users">ສະມາຊິກຜູ້ໃຊ້: 0 ຄົນ</small>
           </div>
         </div>
 
         <div class="dashboard-grid">
           <div class="panel-card">
             <div class="panel-head">
-              <h3>⚠️ รายการสินค้าสต็อกใกล้หมด</h3>
-              <button type="button" class="link-btn" id="btn-see-low-stock">ดูทั้งหมด →</button>
+              <h3>⚠️ ລາຍການສິນຄ້າສະຕັອກໃກ້ໝົດ</h3>
+              <button type="button" class="link-btn" id="btn-see-low-stock">ເບິ່ງທັງໝົດ →</button>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>สินค้า</th>
-                    <th>ราคา</th>
-                    <th>คงเหลือ</th>
-                    <th>จัดการ</th>
+                    <th>ສິນຄ້າ</th>
+                    <th>ລາຄາ</th>
+                    <th>ຄົງເຫຼືອ</th>
+                    <th>ຈັດການ</th>
                   </tr>
                 </thead>
                 <tbody id="dash-low-stock-body"></tbody>
@@ -119,15 +119,15 @@
 
           <div class="panel-card">
             <div class="panel-head">
-              <h3>🔥 สินค้าขายดี Top 5</h3>
+              <h3>🔥 ສິນຄ້າຂາຍດີ Top 5</h3>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>สินค้า</th>
-                    <th>ขายแล้ว</th>
-                    <th>ยอดขาย</th>
+                    <th>ສິນຄ້າ</th>
+                    <th>ຂາຍແລ້ວ</th>
+                    <th>ຍອດຂາຍ</th>
                   </tr>
                 </thead>
                 <tbody id="dash-top-products-body"></tbody>
@@ -138,20 +138,20 @@
 
         <div class="panel-card" style="margin-top: 18px;">
           <div class="panel-head">
-            <h3>🧾 ออเดอร์ล่าสุด</h3>
-            <button type="button" class="link-btn" id="btn-see-all-orders">จัดการทั้งหมด →</button>
+            <h3>🧾 ອໍເດີຫຼ້າສຸດ</h3>
+            <button type="button" class="link-btn" id="btn-see-all-orders">ຈັດການທັງໝົດ →</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>รหัสออเดอร์</th>
-                  <th>ลูกค้า</th>
-                  <th>ชำระเงิน</th>
-                  <th>ยอดรวม</th>
-                  <th>สถานะ</th>
-                  <th>เลขพัสดุ</th>
-                  <th>จัดการ</th>
+                  <th>ລະຫັດອໍເດີ</th>
+                  <th>ລູກຄ້າ</th>
+                  <th>ຊຳລະເງິນ</th>
+                  <th>ຍອດລວມ</th>
+                  <th>ສະຖານະ</th>
+                  <th>ເລກພັດສະດຸ</th>
+                  <th>ຈັດການ</th>
                 </tr>
               </thead>
               <tbody id="dash-recent-orders-body"></tbody>
@@ -163,14 +163,14 @@
       <!-- TAB 2: ORDERS -->
       <section class="tab-panel hidden" id="tab-orders">
         <div class="toolbar">
-          <input type="text" id="order-search" placeholder="🔍 ค้นหารหัสออเดอร์, ชื่อลูกค้า, เบอร์โทร, เลขพัสดุ...">
+          <input type="text" id="order-search" placeholder="🔍 ຄົ້ນຫາລະຫັດອໍເດີ, ຊື່ລູກຄ້າ, ເບີໂທ, ເລກພັດສະດຸ...">
           <select id="order-status-filter">
-            <option value="all">สถานะทั้งหมด</option>
-            <option value="pending">⏳ รอดำเนินการ (pending)</option>
-            <option value="paid">💳 ชำระเงินแล้ว (paid)</option>
-            <option value="shipped">🚚 จัดส่งแล้ว (shipped)</option>
-            <option value="delivered">✅ ส่งสำเร็จ (delivered)</option>
-            <option value="cancelled">❌ ยกเลิก (cancelled)</option>
+            <option value="all">ສະຖານະທັງໝົດ</option>
+            <option value="pending">⏳ ລໍຖ້າດຳເນີນການ (pending)</option>
+            <option value="paid">💳 ຊຳລະເງິນແລ້ວ (paid)</option>
+            <option value="shipped">🚚 ຈັດສົ່ງແລ້ວ (shipped)</option>
+            <option value="delivered">✅ ສົ່ງສຳເລັດ (delivered)</option>
+            <option value="cancelled">❌ ຍົກເລີກ (cancelled)</option>
           </select>
         </div>
 
@@ -179,14 +179,14 @@
             <table>
               <thead>
                 <tr>
-                  <th>รหัสออเดอร์</th>
-                  <th>ลูกค้า / เบอร์โทร</th>
-                  <th>พื้นที่จัดส่ง</th>
-                  <th>ชำระเงิน</th>
-                  <th>ยอดรวม</th>
-                  <th>สถานะ</th>
-                  <th>เลขพัสดุ</th>
-                  <th>จัดการ</th>
+                  <th>ລະຫັດອໍເດີ</th>
+                  <th>ລູກຄ້າ / ເບີໂທ</th>
+                  <th>ພື້ນທີ່ຈັດສົ່ງ</th>
+                  <th>ຊຳລະເງິນ</th>
+                  <th>ຍອດລວມ</th>
+                  <th>ສະຖານະ</th>
+                  <th>ເລກພັດສະດຸ</th>
+                  <th>ຈັດການ</th>
                 </tr>
               </thead>
               <tbody id="orders-table-body"></tbody>
@@ -198,10 +198,10 @@
       <!-- TAB 3: PRODUCTS -->
       <section class="tab-panel hidden" id="tab-products">
         <div class="toolbar">
-          <input type="text" id="prod-search" placeholder="🔍 ค้นหาชื่อสินค้า หรือ แบรนด์...">
+          <input type="text" id="prod-search" placeholder="🔍 ຄົ້ນຫາຊື່ສິນຄ້າ ຫຼື ຍີ່ຫໍ້...">
           <select id="prod-cat-filter">
-            <option value="all">หมวดหมู่ทั้งหมด</option>
-            <option value="snacks">🍿 เຂົ້າໜົມ (snacks)</option>
+            <option value="all">ໝວດໝູ່ທັງໝົດ</option>
+            <option value="snacks">🍿 ເຂົ້າໜົມ (snacks)</option>
             <option value="beverages">🥤 ເຄື່ອງດື່ມ (beverages)</option>
             <option value="instant_noodles">🍜 ໝີ່ສຳເລັດຮູບ (instant_noodles)</option>
             <option value="essentials">🧴 ເຄື່ອງໃຊ້ຈຳເປັນ (essentials)</option>
@@ -209,9 +209,9 @@
             <option value="toys">🧸 ເຄື່ອງຫຼິ້ນ (toys)</option>
           </select>
           <label class="check-pill">
-            <input type="checkbox" id="prod-low-stock-only"> เฉพาะสต็อกใกล้หมด (≤ 10)
+            <input type="checkbox" id="prod-low-stock-only"> ສະເພາະສະຕັອກໃກ້ໝົດ (≤ 10)
           </label>
-          <button type="button" class="btn-primary" id="btn-add-product">+ เพิ่มสินค้าใหม่</button>
+          <button type="button" class="btn-primary" id="btn-add-product">+ ເພີ່ມສິນຄ້າໃໝ່</button>
         </div>
 
         <div class="panel-card">
@@ -219,12 +219,12 @@
             <table>
               <thead>
                 <tr>
-                  <th>รูป</th>
-                  <th>ชื่อสินค้า / แบรนด์</th>
-                  <th>หมวดหมู่</th>
-                  <th>ราคา (ກີບ)</th>
-                  <th>สต็อก</th>
-                  <th>จัดการ</th>
+                  <th>ຮູບ</th>
+                  <th>ຊື່ສິນຄ້າ / ຍີ່ຫໍ້</th>
+                  <th>ໝວດໝູ່</th>
+                  <th>ລາຄາ (ກີບ)</th>
+                  <th>ສະຕັອກ</th>
+                  <th>ຈັດການ</th>
                 </tr>
               </thead>
               <tbody id="products-table-body"></tbody>
@@ -232,17 +232,18 @@
           </div>
         </div>
       </section>
+
       <!-- TAB 4: SECURITY AUDIT LOGS -->
       <section class="tab-panel hidden" id="tab-security">
         <div class="toolbar">
           <select id="audit-severity-filter">
-            <option value="">ความรุนแรงทั้งหมด</option>
-            <option value="critical">🔴 critical (IDOR / Malicious Upload / Token Reuse)</option>
-            <option value="warn">🟠 warn (Failed Login / Rate Limit / Unauthorized)</option>
-            <option value="info">🔵 info (Login / Logout / Admin Actions)</option>
+            <option value="">ລະດັບຄວາມສຳຄັນທັງໝົດ</option>
+            <option value="critical">🔴 critical (IDOR / ອັບໂຫຼດອັນຕະລາຍ / ໃຊ້ Token ຊ້ຳ)</option>
+            <option value="warn">🟠 warn (ລັອກອິນຜິດ / Rate Limit / ບໍ່ມີສິດ)</option>
+            <option value="info">🔵 info (ເຂົ້າ-ອອກລະບົບ / ການຈັດການຂອງ Admin)</option>
           </select>
           <select id="audit-event-filter">
-            <option value="all">เหตุการณ์ทั้งหมด</option>
+            <option value="all">ເຫດການທັງໝົດ</option>
             <option value="LOGIN_FAILED">LOGIN_FAILED</option>
             <option value="IDOR_ATTEMPT">IDOR_ATTEMPT</option>
             <option value="MALICIOUS_UPLOAD_BLOCKED">MALICIOUS_UPLOAD_BLOCKED</option>
@@ -258,12 +259,12 @@
             <table>
               <thead>
                 <tr>
-                  <th>เวลา</th>
-                  <th>ระดับ</th>
-                  <th>เหตุการณ์</th>
-                  <th>ผู้ใช้งาน</th>
-                  <th>IP / เส้นทาง</th>
-                  <th>รายละเอียด</th>
+                  <th>ເວລາ</th>
+                  <th>ລະດັບ</th>
+                  <th>ເຫດການ</th>
+                  <th>ຜູ້ໃຊ້ງານ</th>
+                  <th>IP / ເສັ້ນທາງ</th>
+                  <th>ລາຍລະອຽດ</th>
                 </tr>
               </thead>
               <tbody id="audit-logs-body"></tbody>
@@ -278,17 +279,17 @@
   <div class="modal-backdrop hidden" id="product-modal">
     <div class="modal-dialog">
       <button type="button" class="modal-x" id="close-prod-modal">✕</button>
-      <h3 id="prod-modal-title">เพิ่มสินค้าใหม่</h3>
+      <h3 id="prod-modal-title">ເພີ່ມສິນຄ້າໃໝ່</h3>
 
       <form id="product-form">
         <input type="hidden" id="prod-id">
         <div class="field">
-          <label for="prod-name">ชื่อสินค้า *</label>
+          <label for="prod-name">ຊື່ສິນຄ້າ *</label>
           <input type="text" id="prod-name" required>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="prod-category">หมวดหมู่ *</label>
+            <label for="prod-category">ໝວດໝູ່ *</label>
             <select id="prod-category" required>
               <option value="snacks">snacks (ເຂົ້າໜົມ)</option>
               <option value="beverages">beverages (ເຄື່ອງດື່ມ)</option>
@@ -299,46 +300,46 @@
             </select>
           </div>
           <div class="field">
-            <label for="prod-featured">ป้ายแนะนำ</label>
+            <label for="prod-featured">ປ້າຍແນະນຳ</label>
             <select id="prod-featured">
-              <option value="">ปกติ</option>
-              <option value="bestseller">🔥 ขายดี (bestseller)</option>
-              <option value="popular">⭐ ยอดนิยม (popular)</option>
+              <option value="">ປົກກະຕິ</option>
+              <option value="bestseller">🔥 ຂາຍດີ (bestseller)</option>
+              <option value="popular">⭐ ຍອດນິຍົມ (popular)</option>
             </select>
           </div>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="prod-brand">แบรนด์</label>
-            <input type="text" id="prod-brand" placeholder="เช่น Lay's, Nestlé">
+            <label for="prod-brand">ຍີ່ຫໍ້</label>
+            <input type="text" id="prod-brand" placeholder="ເຊັ່ນ: Lay's, Nestlé">
           </div>
           <div class="field">
-            <label for="prod-size">ขนาด / ปริมาณ</label>
-            <input type="text" id="prod-size" placeholder="เช่น 50 g, 600 mL">
+            <label for="prod-size">ຂະໜາດ / ປະລິມານ</label>
+            <input type="text" id="prod-size" placeholder="ເຊັ່ນ: 50 g, 600 mL">
           </div>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="prod-price">ราคา (ກີບ) *</label>
+            <label for="prod-price">ລາຄາ (ກີບ) *</label>
             <input type="number" id="prod-price" min="0" step="500" required>
           </div>
           <div class="field">
-            <label for="prod-stock">จำนวนสต็อก *</label>
+            <label for="prod-stock">ຈຳນວນສະຕັອກ *</label>
             <input type="number" id="prod-stock" min="0" required>
           </div>
         </div>
         <div class="field">
-          <label for="prod-img-url">ลิงก์รูปภาพ (หรืออัปโหลดไฟล์ด้านล่าง)</label>
+          <label for="prod-img-url">ລິ້ງຮູບພາບ (ຫຼື ອັບໂຫຼດໄຟລ໌ດ້ານລຸ່ມ)</label>
           <input type="text" id="prod-img-url" placeholder="convenience_store_dataset/images/...">
         </div>
         <div class="field">
-          <label for="prod-img-file">อัปโหลดรูปภาพใหม่ (ไม่บังคับ)</label>
+          <label for="prod-img-file">ອັບໂຫຼດຮູບພາບໃໝ່ (ບໍ່ບັງຄັບ)</label>
           <input type="file" id="prod-img-file" accept="image/*">
         </div>
         <div class="form-msg error hidden" id="prod-form-error"></div>
         <div class="modal-actions">
-          <button type="button" class="btn-outline" id="cancel-prod-modal">ยกเลิก</button>
-          <button type="submit" class="btn-primary">💾 บันทึกสินค้า</button>
+          <button type="button" class="btn-outline" id="cancel-prod-modal">ຍົກເລີກ</button>
+          <button type="submit" class="btn-primary">💾 ບັນທຶກສິນຄ້າ</button>
         </div>
       </form>
     </div>
@@ -348,21 +349,21 @@
   <div class="modal-backdrop hidden" id="order-modal">
     <div class="modal-dialog wide">
       <button type="button" class="modal-x" id="close-order-modal">✕</button>
-      <h3 id="ord-modal-title">รายละเอียดออเดอร์</h3>
+      <h3 id="ord-modal-title">ລາຍລະອຽດອໍເດີ</h3>
 
       <div class="order-detail-meta" id="ord-modal-meta"></div>
 
       <div class="order-items-box">
-        <h4>รายการสินค้า</h4>
+        <h4>ລາຍການສິນຄ້າ</h4>
         <div id="ord-modal-items"></div>
       </div>
 
       <div class="order-slip-box" id="ord-slip-box">
-        <h4>หลักฐานการโอนเงิน (สลิป)</h4>
-        <div id="ord-slip-preview">ยังไม่มีการอัปโหลดสลิป</div>
+        <h4>ຫຼັກຖານການໂອນເງິນ (ສະລິບ)</h4>
+        <div id="ord-slip-preview">ຍັງບໍ່ມີການອັບໂຫຼດສະລິບ</div>
         <div class="slip-upload-row">
           <input type="file" id="ord-slip-file" accept="image/*">
-          <button type="button" class="btn-outline" id="btn-upload-slip">📤 อัปโหลดสลิป</button>
+          <button type="button" class="btn-outline" id="btn-upload-slip">📤 ອັບໂຫຼດສະລິບ</button>
         </div>
       </div>
 
@@ -370,28 +371,50 @@
         <input type="hidden" id="ord-id">
         <div class="grid-2">
           <div class="field">
-            <label for="ord-status">อัปเดตสถานะออเดอร์</label>
+            <label for="ord-status">ອັບເດດສະຖານະອໍເດີ</label>
             <select id="ord-status">
-              <option value="pending">⏳ pending (รอดำเนินการ)</option>
-              <option value="paid">💳 paid (ชำระเงินแล้ว)</option>
-              <option value="shipped">🚚 shipped (จัดส่งแล้ว)</option>
-              <option value="delivered">✅ delivered (ส่งสำเร็จ)</option>
-              <option value="cancelled">❌ cancelled (ยกเลิก & คืนสต็อก)</option>
+              <option value="pending">⏳ pending (ລໍຖ້າດຳເນີນການ)</option>
+              <option value="paid">💳 paid (ຊຳລະເງິນແລ້ວ)</option>
+              <option value="shipped">🚚 shipped (ຈັດສົ່ງແລ້ວ)</option>
+              <option value="delivered">✅ delivered (ສົ່ງສຳເລັດ)</option>
+              <option value="cancelled">❌ cancelled (ຍົກເລີກ & ຄືນສະຕັອກ)</option>
             </select>
           </div>
           <div class="field">
-            <label for="ord-tracking">เลขพัสดุ / รหัสขนส่ง</label>
-            <input type="text" id="ord-tracking" placeholder="เช่น ANS-LPB-12345">
+            <label for="ord-tracking">ເລກພັດສະດຸ / ລະຫັດຂົນສົ່ງ</label>
+            <input type="text" id="ord-tracking" placeholder="ເຊັ່ນ: ANS-LPB-12345">
           </div>
         </div>
         <div class="field">
-          <label for="ord-note">หมายเหตุ Admin</label>
-          <input type="text" id="ord-note" placeholder="บันทึกเพิ่มเติมสำหรับร้าน">
+          <label for="ord-note">ໝາຍເຫດ Admin</label>
+          <input type="text" id="ord-note" placeholder="ບັນທຶກເພີ່ມເຕີມສຳລັບຮ້ານ">
         </div>
         <div class="form-msg error hidden" id="ord-form-error"></div>
         <div class="modal-actions">
-          <button type="button" class="btn-outline" id="cancel-order-modal">ปิด</button>
-          <button type="submit" class="btn-primary">✅ บันทึกสถานะออเดอร์</button>
+          <button type="button" class="btn-outline" id="cancel-order-modal">ປິດ</button>
+          <button type="submit" class="btn-primary">✅ ບັນທຶກສະຖານະອໍເດີ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Restock Modal -->
+  <div class="modal-backdrop hidden" id="restock-modal">
+    <div class="modal-dialog" style="max-width: 400px;">
+      <button type="button" class="modal-x" id="close-restock-modal">✕</button>
+      <h3>📦 ເຕີມສະຕັອກສິນຄ້າດ່ວນ</h3>
+      <form id="restock-form">
+        <input type="hidden" id="restock-prod-id">
+        <input type="hidden" id="restock-current-stock">
+        <p id="restock-prod-info" style="font-size:13px;color:#4b5563;margin-bottom:12px;"></p>
+        <div class="field">
+          <label for="restock-add-qty">ຈຳນວນທີ່ຕ້ອງການເຕີມເພີ່ມ (ຊິ້ນ) *</label>
+          <input type="number" id="restock-add-qty" min="1" max="100000" value="20" required>
+        </div>
+        <div class="form-msg error hidden" id="restock-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-restock-modal">ຍົກເລີກ</button>
+          <button type="submit" class="btn-primary">✅ ຢືນຢັນເຕີມສະຕັອກ</button>
         </div>
       </form>
     </div>

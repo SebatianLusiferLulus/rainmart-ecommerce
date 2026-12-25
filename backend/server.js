@@ -37,6 +37,7 @@ app.use(
           'https://cdn.jsdelivr.net',
           'https://maps.googleapis.com'
         ],
+        scriptSrcAttr: ["'unsafe-inline'"],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://unpkg.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         imgSrc: [
