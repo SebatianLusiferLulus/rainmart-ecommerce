@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RAIN MART - Admin Dashboard</title>
+  <title>RAIN MART - ລະບົບຈັດການຮ້ານ (Admin)</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-  <!-- ໜ້າ Login -->
+  <!-- Login View -->
   <div class="login-screen" id="login-screen">
     <div class="login-card">
       <div class="login-brand">RAIN<span>MART</span></div>
@@ -29,21 +29,25 @@
       </form>
 
       <div class="login-hint">
-        <small>ບັນຊີເລີ່ມຕົ້ນ: <code>admin@rainmart.la</code> / <code>Admin@1234!</code></small>
+        <small>ບັນຊີທົດສອບເລີ່ມຕົ້ນ: <code>admin@rainmart.la</code> / <code>Admin@1234!</code></small><br>
+        <a href="/">← ກັບໄປໜ້າຮ້ານ RAIN MART</a>
       </div>
     </div>
   </div>
 
-  <!-- ໜ້າ Admin Dashboard -->
+  <!-- Main Admin App -->
   <div class="admin-app hidden" id="admin-app">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
         <div class="logo">RAIN<span>MART</span></div>
-        <small>Admin Dashboard</small>
+        <small>ລະບົບຜູ້ດູແລ (Admin)</small>
       </div>
 
       <nav class="side-nav">
-        <button type="button" class="nav-item active" id="nav-dashboard">📊 ພາບລວມຮ້ານຄ້າ</button>
+        <button type="button" class="nav-item active" data-tab="dashboard">📊 ພາບລວມຮ້ານຄ້າ</button>
+        <button type="button" class="nav-item" data-tab="orders">🧾 ຈັດການອໍເດີ <span class="badge-pill hidden" id="nav-pending-badge">0</span></button>
+        <button type="button" class="nav-item" data-tab="products">📦 ຈັດການສິນຄ້າ & ສະຕັອກ</button>
+        <button type="button" class="nav-item" data-tab="security">🛡️ ບັນທຶກຄວາມປອດໄພ</button>
       </nav>
 
       <div class="sidebar-foot">
@@ -51,6 +55,7 @@
           <strong id="admin-name">Admin</strong>
           <small id="admin-email">admin@rainmart.la</small>
         </div>
+        <a href="/" class="side-link" target="_blank">🏪 ເປີດໜ້າຮ້ານ</a>
         <button type="button" class="side-logout" id="btn-logout">🚪 ອອກຈາກລະບົບ</button>
       </div>
     </aside>
@@ -59,13 +64,14 @@
       <header class="topbar">
         <div class="topbar-left">
           <button type="button" class="menu-toggle" id="menu-toggle">☰</button>
-          <h1>ພາບລວມຮ້ານຄ້າ (Admin Dashboard)</h1>
+          <h1 id="page-title">ພາບລວມຮ້ານຄ້າ (Dashboard)</h1>
         </div>
         <div class="topbar-right">
           <button type="button" class="btn-outline" id="btn-refresh">🔄 ຣີເຟຣຊຂໍ້ມູນ</button>
         </div>
       </header>
 
+      <!-- TAB 1: DASHBOARD -->
       <section class="tab-panel" id="tab-dashboard">
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -94,6 +100,7 @@
           <div class="panel-card">
             <div class="panel-head">
               <h3>⚠️ ລາຍການສິນຄ້າສະຕັອກໃກ້ໝົດ</h3>
+              <button type="button" class="link-btn" id="btn-see-low-stock">ເບິ່ງທັງໝົດ →</button>
             </div>
             <div class="table-wrap">
               <table>
@@ -132,6 +139,7 @@
         <div class="panel-card" style="margin-top: 18px;">
           <div class="panel-head">
             <h3>🧾 ອໍເດີຫຼ້າສຸດ</h3>
+            <button type="button" class="link-btn" id="btn-see-all-orders">ຈັດການທັງໝົດ →</button>
           </div>
           <div class="table-wrap">
             <table>
@@ -143,6 +151,7 @@
                   <th>ຍອດລວມ</th>
                   <th>ສະຖານະ</th>
                   <th>ເລກພັດສະດຸ</th>
+                  <th>ຈັດການ</th>
                 </tr>
               </thead>
               <tbody id="dash-recent-orders-body"></tbody>
@@ -150,7 +159,243 @@
           </div>
         </div>
       </section>
+
+      <!-- TAB 2: ORDERS -->
+      <section class="tab-panel hidden" id="tab-orders">
+        <div class="toolbar">
+          <input type="text" id="order-search" placeholder="🔍 ຄົ້ນຫາລະຫັດອໍເດີ, ຊື່ລູກຄ້າ, ເບີໂທ, ເລກພັດສະດຸ...">
+          <select id="order-status-filter">
+            <option value="all">ສະຖານະທັງໝົດ</option>
+            <option value="pending">⏳ ລໍຖ້າດຳເນີນການ (pending)</option>
+            <option value="paid">💳 ຊຳລະເງິນແລ້ວ (paid)</option>
+            <option value="shipped">🚚 ຈັດສົ່ງແລ້ວ (shipped)</option>
+            <option value="delivered">✅ ສົ່ງສຳເລັດ (delivered)</option>
+            <option value="cancelled">❌ ຍົກເລີກ (cancelled)</option>
+          </select>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ລະຫັດອໍເດີ</th>
+                  <th>ລູກຄ້າ / ເບີໂທ</th>
+                  <th>ພື້ນທີ່ຈັດສົ່ງ</th>
+                  <th>ຊຳລະເງິນ</th>
+                  <th>ຍອດລວມ</th>
+                  <th>ສະຖານະ</th>
+                  <th>ເລກພັດສະດຸ</th>
+                  <th>ຈັດການ</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRODUCTS -->
+      <section class="tab-panel hidden" id="tab-products">
+        <div class="toolbar">
+          <input type="text" id="prod-search" placeholder="🔍 ຄົ້ນຫາຊື່ສິນຄ້າ ຫຼື ຍີ່ຫໍ້...">
+          <select id="prod-cat-filter">
+            <option value="all">ໝວດໝູ່ທັງໝົດ</option>
+            <option value="snacks">🍿 ເຂົ້າໜົມ (snacks)</option>
+            <option value="beverages">🥤 ເຄື່ອງດື່ມ (beverages)</option>
+            <option value="instant_noodles">🍜 ໝີ່ສຳເລັດຮູບ (instant_noodles)</option>
+            <option value="essentials">🧴 ເຄື່ອງໃຊ້ຈຳເປັນ (essentials)</option>
+            <option value="condoms">🛡️ ຖົງຢາງອະນາໄມ (condoms)</option>
+            <option value="toys">🧸 ເຄື່ອງຫຼິ້ນ (toys)</option>
+          </select>
+          <label class="check-pill">
+            <input type="checkbox" id="prod-low-stock-only"> ສະເພາະສະຕັອກໃກ້ໝົດ (≤ 10)
+          </label>
+          <button type="button" class="btn-primary" id="btn-add-product">+ ເພີ່ມສິນຄ້າໃໝ່</button>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ຮູບ</th>
+                  <th>ຊື່ສິນຄ້າ / ຍີ່ຫໍ້</th>
+                  <th>ໝວດໝູ່</th>
+                  <th>ລາຄາ (ກີບ)</th>
+                  <th>ສະຕັອກ</th>
+                  <th>ຈັດການ</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SECURITY AUDIT LOGS -->
+      <section class="tab-panel hidden" id="tab-security">
+        <div class="toolbar">
+          <select id="audit-severity-filter">
+            <option value="">ລະດັບຄວາມສຳຄັນທັງໝົດ</option>
+            <option value="critical">🔴 critical (IDOR / ອັບໂຫຼດອັນຕະລາຍ / ໃຊ້ Token ຊ້ຳ)</option>
+            <option value="warn">🟠 warn (ລັອກອິນຜິດ / Rate Limit / ບໍ່ມີສິດ)</option>
+            <option value="info">🔵 info (ເຂົ້າ-ອອກລະບົບ / ການຈັດການຂອງ Admin)</option>
+          </select>
+          <select id="audit-event-filter">
+            <option value="all">ເຫດການທັງໝົດ</option>
+            <option value="LOGIN_FAILED">LOGIN_FAILED</option>
+            <option value="IDOR_ATTEMPT">IDOR_ATTEMPT</option>
+            <option value="MALICIOUS_UPLOAD_BLOCKED">MALICIOUS_UPLOAD_BLOCKED</option>
+            <option value="RATE_LIMIT_EXCEEDED">RATE_LIMIT_EXCEEDED</option>
+            <option value="REFRESH_TOKEN_REUSE_DETECTED">REFRESH_TOKEN_REUSE_DETECTED</option>
+            <option value="ADMIN_ORDER_STATUS_UPDATED">ADMIN_ORDER_STATUS_UPDATED</option>
+            <option value="ADMIN_PRODUCT_UPDATED">ADMIN_PRODUCT_UPDATED</option>
+          </select>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ເວລາ</th>
+                  <th>ລະດັບ</th>
+                  <th>ເຫດການ</th>
+                  <th>ຜູ້ໃຊ້ງານ</th>
+                  <th>IP / ເສັ້ນທາງ</th>
+                  <th>ລາຍລະອຽດ</th>
+                </tr>
+              </thead>
+              <tbody id="audit-logs-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
+  </div>
+
+  <!-- Product CRUD Modal -->
+  <div class="modal-backdrop hidden" id="product-modal">
+    <div class="modal-dialog">
+      <button type="button" class="modal-x" id="close-prod-modal">✕</button>
+      <h3 id="prod-modal-title">ເພີ່ມສິນຄ້າໃໝ່</h3>
+
+      <form id="product-form">
+        <input type="hidden" id="prod-id">
+        <div class="field">
+          <label for="prod-name">ຊື່ສິນຄ້າ *</label>
+          <input type="text" id="prod-name" required>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="prod-category">ໝວດໝູ່ *</label>
+            <select id="prod-category" required>
+              <option value="snacks">snacks (ເຂົ້າໜົມ)</option>
+              <option value="beverages">beverages (ເຄື່ອງດື່ມ)</option>
+              <option value="instant_noodles">instant_noodles (ໝີ່ສຳເລັດຮູບ)</option>
+              <option value="essentials">essentials (ເຄື່ອງໃຊ້ຈຳເປັນ)</option>
+              <option value="condoms">condoms (ຖົງຢາງອະນາໄມ)</option>
+              <option value="toys">toys (ເຄື່ອງຫຼິ້ນ)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prod-featured">ປ້າຍແນະນຳ</label>
+            <select id="prod-featured">
+              <option value="">ປົກກະຕິ</option>
+              <option value="bestseller">🔥 ຂາຍດີ (bestseller)</option>
+              <option value="popular">⭐ ຍອດນິຍົມ (popular)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="prod-brand">ຍີ່ຫໍ້</label>
+            <input type="text" id="prod-brand" placeholder="ເຊັ່ນ: Lay's, Nestlé">
+          </div>
+          <div class="field">
+            <label for="prod-size">ຂະໜາດ / ປະລິມານ</label>
+            <input type="text" id="prod-size" placeholder="ເຊັ່ນ: 50 g, 600 mL">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="prod-price">ລາຄາ (ກີບ) *</label>
+            <input type="number" id="prod-price" min="0" step="500" required>
+          </div>
+          <div class="field">
+            <label for="prod-stock">ຈຳນວນສະຕັອກ *</label>
+            <input type="number" id="prod-stock" min="0" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="prod-img-url">ລິ້ງຮູບພາບ (ຫຼື ອັບໂຫຼດໄຟລ໌ດ້ານລຸ່ມ)</label>
+          <input type="text" id="prod-img-url" placeholder="convenience_store_dataset/images/...">
+        </div>
+        <div class="field">
+          <label for="prod-img-file">ອັບໂຫຼດຮູບພາບໃໝ່ (ບໍ່ບັງຄັບ)</label>
+          <input type="file" id="prod-img-file" accept="image/*">
+        </div>
+        <div class="form-msg error hidden" id="prod-form-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-prod-modal">ຍົກເລີກ</button>
+          <button type="submit" class="btn-primary">💾 ບັນທຶກສິນຄ້າ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Detail & Status Modal -->
+  <div class="modal-backdrop hidden" id="order-modal">
+    <div class="modal-dialog wide">
+      <button type="button" class="modal-x" id="close-order-modal">✕</button>
+      <h3 id="ord-modal-title">ລາຍລະອຽດອໍເດີ</h3>
+
+      <div class="order-detail-meta" id="ord-modal-meta"></div>
+
+      <div class="order-items-box">
+        <h4>ລາຍການສິນຄ້າ</h4>
+        <div id="ord-modal-items"></div>
+      </div>
+
+      <div class="order-slip-box" id="ord-slip-box">
+        <h4>ຫຼັກຖານການໂອນເງິນ (ສະລິບ)</h4>
+        <div id="ord-slip-preview">ຍັງບໍ່ມີການອັບໂຫຼດສະລິບ</div>
+        <div class="slip-upload-row">
+          <input type="file" id="ord-slip-file" accept="image/*">
+          <button type="button" class="btn-outline" id="btn-upload-slip">📤 ອັບໂຫຼດສະລິບ</button>
+        </div>
+      </div>
+
+      <form id="order-status-form" class="status-update-box">
+        <input type="hidden" id="ord-id">
+        <div class="grid-2">
+          <div class="field">
+            <label for="ord-status">ອັບເດດສະຖານະອໍເດີ</label>
+            <select id="ord-status">
+              <option value="pending">⏳ pending (ລໍຖ້າດຳເນີນການ)</option>
+              <option value="paid">💳 paid (ຊຳລະເງິນແລ້ວ)</option>
+              <option value="shipped">🚚 shipped (ຈັດສົ່ງແລ້ວ)</option>
+              <option value="delivered">✅ delivered (ສົ່ງສຳເລັດ)</option>
+              <option value="cancelled">❌ cancelled (ຍົກເລີກ & ຄືນສະຕັອກ)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ord-tracking">ເລກພັດສະດຸ / ລະຫັດຂົນສົ່ງ</label>
+            <input type="text" id="ord-tracking" placeholder="ເຊັ່ນ: ANS-LPB-12345">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ord-note">ໝາຍເຫດ Admin</label>
+          <input type="text" id="ord-note" placeholder="ບັນທຶກເພີ່ມເຕີມສຳລັບຮ້ານ">
+        </div>
+        <div class="form-msg error hidden" id="ord-form-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-order-modal">ປິດ</button>
+          <button type="submit" class="btn-primary">✅ ບັນທຶກສະຖານະອໍເດີ</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Quick Restock Modal -->
